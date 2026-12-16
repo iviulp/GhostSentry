@@ -1,34 +1,42 @@
 [
     {
-        "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/item_connection.xml",
-        "source": "com.zhuogui.firewall.app-main-49:/layout/item_connection.xml"
+        "merged": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/item_app.xml",
+        "source": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-main-49:/layout/item_app.xml"
     },
     {
-        "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/fragment_rules.xml",
-        "source": "com.zhuogui.firewall.app-main-49:/layout/fragment_rules.xml"
+        "merged": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/fragment_connections.xml",
+        "source": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-main-49:/layout/fragment_connections.xml"
+    },
+    {
+        "merged": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/fragment_app_detail.xml",
+        "source": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-main-49:/layout/fragment_app_detail.xml"
+    },
+    {
+        "merged": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/item_connection.xml",
+        "source": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-main-49:/layout/item_connection.xml"
+    },
+    {
+        "merged": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/fragment_app_list.xml",
+        "source": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-main-49:/layout/fragment_app_list.xml"
+    },
+    {
+        "merged": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/item_rule.xml",
+        "source": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-main-49:/layout/item_rule.xml"
+    },
+    {
+        "merged": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/activity_main.xml",
+        "source": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-main-49:/layout/activity_main.xml"
     },
     {
         "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/fragment_app_detail.xml",
         "source": "com.zhuogui.firewall.app-main-49:/layout/fragment_app_detail.xml"
     },
     {
-        "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/item_app.xml",
-        "source": "com.zhuogui.firewall.app-main-49:/layout/item_app.xml"
+        "merged": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/fragment_rules.xml",
+        "source": "/Volumes/fx900/Android/.gradle/daemon/8.5/com.zhuogui.firewall.app-main-49:/layout/fragment_rules.xml"
     },
     {
-        "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/fragment_connections.xml",
-        "source": "com.zhuogui.firewall.app-main-49:/layout/fragment_connections.xml"
-    },
-    {
-        "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/activity_main.xml",
-        "source": "com.zhuogui.firewall.app-main-49:/layout/activity_main.xml"
-    },
-    {
-        "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/item_rule.xml",
-        "source": "com.zhuogui.firewall.app-main-49:/layout/item_rule.xml"
-    },
-    {
-        "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/fragment_app_list.xml",
-        "source": "com.zhuogui.firewall.app-main-49:/layout/fragment_app_list.xml"
+        "merged": "com.zhuogui.firewall.app-mergeReleaseResources-47:/layout/item_connection_group.xml",
+        "source": "com.zhuogui.firewall.app-main-49:/layout/item_connection_group.xml"
     }
 ]

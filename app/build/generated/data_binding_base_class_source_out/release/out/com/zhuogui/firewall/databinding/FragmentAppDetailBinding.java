@@ -4,6 +4,7 @@ package com.zhuogui.firewall.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -32,6 +33,9 @@ public final class FragmentAppDetailBinding implements ViewBinding {
   public final MaterialButton btnBlockAll;
 
   @NonNull
+  public final TextView btnClearSearch;
+
+  @NonNull
   public final Chip chipAll;
 
   @NonNull
@@ -39,6 +43,9 @@ public final class FragmentAppDetailBinding implements ViewBinding {
 
   @NonNull
   public final Chip chipDomain;
+
+  @NonNull
+  public final Chip chipGroupByDomain;
 
   @NonNull
   public final ChipGroup chipGroupMode;
@@ -59,6 +66,9 @@ public final class FragmentAppDetailBinding implements ViewBinding {
   public final Chip chipSortTime;
 
   @NonNull
+  public final EditText etSearch;
+
+  @NonNull
   public final RecyclerView recyclerView;
 
   @NonNull
@@ -68,40 +78,35 @@ public final class FragmentAppDetailBinding implements ViewBinding {
   public final MaterialToolbar toolbar;
 
   @NonNull
-  public final TextView tvAppName;
-
-  @NonNull
   public final TextView tvEmpty;
-
-  @NonNull
-  public final TextView tvPackageName;
 
   private FragmentAppDetailBinding(@NonNull LinearLayout rootView,
       @NonNull MaterialButton btnAllowAll, @NonNull MaterialButton btnBlockAll,
-      @NonNull Chip chipAll, @NonNull Chip chipDeduplicate, @NonNull Chip chipDomain,
-      @NonNull ChipGroup chipGroupMode, @NonNull ChipGroup chipGroupSort, @NonNull Chip chipIp,
-      @NonNull Chip chipSortDomain, @NonNull Chip chipSortIp, @NonNull Chip chipSortTime,
+      @NonNull TextView btnClearSearch, @NonNull Chip chipAll, @NonNull Chip chipDeduplicate,
+      @NonNull Chip chipDomain, @NonNull Chip chipGroupByDomain, @NonNull ChipGroup chipGroupMode,
+      @NonNull ChipGroup chipGroupSort, @NonNull Chip chipIp, @NonNull Chip chipSortDomain,
+      @NonNull Chip chipSortIp, @NonNull Chip chipSortTime, @NonNull EditText etSearch,
       @NonNull RecyclerView recyclerView, @NonNull TabLayout tabLayout,
-      @NonNull MaterialToolbar toolbar, @NonNull TextView tvAppName, @NonNull TextView tvEmpty,
-      @NonNull TextView tvPackageName) {
+      @NonNull MaterialToolbar toolbar, @NonNull TextView tvEmpty) {
     this.rootView = rootView;
     this.btnAllowAll = btnAllowAll;
     this.btnBlockAll = btnBlockAll;
+    this.btnClearSearch = btnClearSearch;
     this.chipAll = chipAll;
     this.chipDeduplicate = chipDeduplicate;
     this.chipDomain = chipDomain;
+    this.chipGroupByDomain = chipGroupByDomain;
     this.chipGroupMode = chipGroupMode;
     this.chipGroupSort = chipGroupSort;
     this.chipIp = chipIp;
     this.chipSortDomain = chipSortDomain;
     this.chipSortIp = chipSortIp;
     this.chipSortTime = chipSortTime;
+    this.etSearch = etSearch;
     this.recyclerView = recyclerView;
     this.tabLayout = tabLayout;
     this.toolbar = toolbar;
-    this.tvAppName = tvAppName;
     this.tvEmpty = tvEmpty;
-    this.tvPackageName = tvPackageName;
   }
 
   @Override
@@ -143,6 +148,12 @@ public final class FragmentAppDetailBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnClearSearch;
+      TextView btnClearSearch = ViewBindings.findChildViewById(rootView, id);
+      if (btnClearSearch == null) {
+        break missingId;
+      }
+
       id = R.id.chipAll;
       Chip chipAll = ViewBindings.findChildViewById(rootView, id);
       if (chipAll == null) {
@@ -158,6 +169,12 @@ public final class FragmentAppDetailBinding implements ViewBinding {
       id = R.id.chipDomain;
       Chip chipDomain = ViewBindings.findChildViewById(rootView, id);
       if (chipDomain == null) {
+        break missingId;
+      }
+
+      id = R.id.chipGroupByDomain;
+      Chip chipGroupByDomain = ViewBindings.findChildViewById(rootView, id);
+      if (chipGroupByDomain == null) {
         break missingId;
       }
 
@@ -197,6 +214,12 @@ public final class FragmentAppDetailBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.etSearch;
+      EditText etSearch = ViewBindings.findChildViewById(rootView, id);
+      if (etSearch == null) {
+        break missingId;
+      }
+
       id = R.id.recyclerView;
       RecyclerView recyclerView = ViewBindings.findChildViewById(rootView, id);
       if (recyclerView == null) {
@@ -215,28 +238,16 @@ public final class FragmentAppDetailBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.tvAppName;
-      TextView tvAppName = ViewBindings.findChildViewById(rootView, id);
-      if (tvAppName == null) {
-        break missingId;
-      }
-
       id = R.id.tvEmpty;
       TextView tvEmpty = ViewBindings.findChildViewById(rootView, id);
       if (tvEmpty == null) {
         break missingId;
       }
 
-      id = R.id.tvPackageName;
-      TextView tvPackageName = ViewBindings.findChildViewById(rootView, id);
-      if (tvPackageName == null) {
-        break missingId;
-      }
-
       return new FragmentAppDetailBinding((LinearLayout) rootView, btnAllowAll, btnBlockAll,
-          chipAll, chipDeduplicate, chipDomain, chipGroupMode, chipGroupSort, chipIp,
-          chipSortDomain, chipSortIp, chipSortTime, recyclerView, tabLayout, toolbar, tvAppName,
-          tvEmpty, tvPackageName);
+          btnClearSearch, chipAll, chipDeduplicate, chipDomain, chipGroupByDomain, chipGroupMode,
+          chipGroupSort, chipIp, chipSortDomain, chipSortIp, chipSortTime, etSearch, recyclerView,
+          tabLayout, toolbar, tvEmpty);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

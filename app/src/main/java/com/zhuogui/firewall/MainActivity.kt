@@ -102,11 +102,7 @@ class MainActivity : AppCompatActivity() {
         val intent = Intent(this, FirewallVpnService::class.java).apply {
             action = "STOP"
         }
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            startForegroundService(intent)
-        } else {
-            startService(intent)
-        }
+        startService(intent)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -250,6 +246,7 @@ class MainActivity : AppCompatActivity() {
                 val enabled = switchEnabled.isChecked
                 val finalPkg = if (radioGroup.checkedRadioButtonId == radioLocal.id) selectedPackageName.get() else ""
                 FirewallVpnService.setProxyConfig(host, port, enabled, finalPkg)
+                FirewallVpnService.notifyRulesChanged()
             }
             .setNegativeButton("取消", null)
             .show()

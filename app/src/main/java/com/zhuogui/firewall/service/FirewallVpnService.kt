@@ -67,6 +67,17 @@ class FirewallVpnService : VpnService() {
         private const val PREF_PROXY_PACKAGE = "proxy_package"
 
         /**
+         * 清空内存中的实时连接列表
+         */
+        fun clearLiveConnections() {
+            synchronized(liveConnectionsLock) {
+                _liveConnections.value = emptyList()
+            }
+        }
+
+        private val liveConnectionsLock = Any()
+
+        /**
          * 通知 VPN 服务重新加载规则（由 UI 层调用）
          */
         fun notifyRulesChanged() {
@@ -104,6 +115,8 @@ class FirewallVpnService : VpnService() {
     private val serviceScope get() = CoroutineScope(Dispatchers.IO + serviceJob)
     private val active = AtomicBoolean(false)
     private var tunFd: ParcelFileDescriptor? = null
+    private var tunOutputStream: FileOutputStream? = null
+    private val tunWriteLock = Any()
     private lateinit var repository: FirewallRepository
     private lateinit var forwarder: SocketForwarder
 
@@ -132,6 +145,12 @@ class FirewallVpnService : VpnService() {
         repository = FirewallRepository(ZhuoguiApp.instance.database)
         createNotificationChannel()
         serviceScope.launch {
+            // 自动清理 7 天前的历史连接日志，防止数据库无限膨胀
+            try {
+                val sevenDaysAgo = System.currentTimeMillis() - 7L * 24 * 3600 * 1000
+                repository.deleteOldLogs(sevenDaysAgo)
+            } catch (_: Exception) {
+            }
             loadRules()
         }
     }
@@ -202,6 +221,7 @@ class FirewallVpnService : VpnService() {
                 Log.e(TAG, "Failed to establish VPN")
                 return
             }
+            tunOutputStream = FileOutputStream(tunFd!!.fileDescriptor)
 
             active.set(true)
             _isRunning.value = true
@@ -271,11 +291,18 @@ class FirewallVpnService : VpnService() {
         ConnectionManager.clearCache()
         serviceJob.cancel()
         serviceJob = SupervisorJob()
-        try {
-            tunFd?.close()
-        } catch (e: Exception) { /* ignore */
+        synchronized(tunWriteLock) {
+            try {
+                tunOutputStream?.close()
+            } catch (_: Exception) {
+            }
+            tunOutputStream = null
+            try {
+                tunFd?.close()
+            } catch (e: Exception) { /* ignore */
+            }
+            tunFd = null
         }
-        tunFd = null
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
         Log.i(TAG, "VPN stopped")
@@ -618,29 +645,34 @@ class FirewallVpnService : VpnService() {
     }
 
     /**
-     * 更新实时连接列表
+     * 更新实时连接列表（线程安全）
      */
     private fun updateLiveConnections(log: ConnectionLog) {
-        val current = _liveConnections.value.toMutableList()
-        current.add(0, log)
-        if (current.size > 200) {
-            current.removeAt(current.size - 1)
+        synchronized(liveConnectionsLock) {
+            val current = _liveConnections.value.toMutableList()
+            current.add(0, log)
+            if (current.size > 200) {
+                current.removeAt(current.size - 1)
+            }
+            _liveConnections.value = current
         }
-        _liveConnections.value = current
     }
 
     /**
-     * 写数据到 TUN
+     * 写数据到 TUN（复用流并加锁，防止多线程并发写入损坏数据包）
      */
     private fun writeToTun(buffer: ByteBuffer) {
-        try {
-            val fd = tunFd?.fileDescriptor ?: return
-            val outputStream = FileOutputStream(fd)
-            val data = ByteArray(buffer.remaining())
-            buffer.get(data)
-            outputStream.write(data)
-        } catch (e: Exception) {
-            Log.e(TAG, "Write error: ${e.message}")
+        synchronized(tunWriteLock) {
+            try {
+                val out = tunOutputStream ?: return
+                val data = ByteArray(buffer.remaining())
+                buffer.get(data)
+                out.write(data)
+            } catch (e: Exception) {
+                if (active.get()) {
+                    Log.e(TAG, "Write error: ${e.message}")
+                }
+            }
         }
     }
 
@@ -693,6 +725,12 @@ class FirewallVpnService : VpnService() {
         val proxyPackage = prefs.getString(PREF_PROXY_PACKAGE, "") ?: ""
         if (host.isEmpty()) return null
         return Socks5Proxy.ProxyConfig(host = host, port = port, enabled = true, proxyPackage = proxyPackage)
+    }
+
+    override fun onRevoke() {
+        Log.i(TAG, "VPN permission revoked by system")
+        stopVpn()
+        super.onRevoke()
     }
 
     override fun onDestroy() {

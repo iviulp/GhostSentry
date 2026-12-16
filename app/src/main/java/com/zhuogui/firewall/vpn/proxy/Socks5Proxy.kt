@@ -86,6 +86,8 @@ object Socks5Proxy {
                 return null
             }
 
+            // 握手成功后重置读超时，避免长连接空闲 10 秒后被错误断开
+            socket.soTimeout = 0
             Log.d(TAG, "SOCKS5 connected to $dstHost:$dstPort via ${config.host}:${config.port}")
             return socket
 
@@ -105,8 +107,9 @@ object Socks5Proxy {
             output.flush()
 
             // 读取响应：版本(1) + 方法(1)
+            val dataIn = java.io.DataInputStream(input)
             val response = ByteArray(2)
-            if (input.read(response) != 2) return false
+            dataIn.readFully(response)
 
             return response[0].toInt() == SOCKS5_VERSION &&
                     response[1].toInt() == METHOD_NO_AUTH
@@ -157,8 +160,9 @@ object Socks5Proxy {
             output.flush()
 
             // 读取响应（前 4 字节 + 地址 + 端口）
+            val dataIn = java.io.DataInputStream(input)
             val header = ByteArray(4)
-            if (input.read(header) != 4) return false
+            dataIn.readFully(header)
 
             if (header[1].toInt() != REPLY_SUCCESS) {
                 Log.e(TAG, "SOCKS5 reply error code: ${header[1]}")
@@ -166,24 +170,19 @@ object Socks5Proxy {
             }
 
             // 读取剩余地址和端口（长度取决于地址类型）
-            val atyp = header[3].toInt()
+            val atyp = header[3].toInt() and 0xFF
             val addrLen = when (atyp) {
                 ATYP_IPV4 -> 4 + 2  // IPv4(4) + Port(2)
                 ATYP_DOMAIN -> {
-                    val len = input.read()
+                    val len = dataIn.readUnsignedByte()
                     len + 2  // 域名长度 + Port(2)
                 }
-
+                0x04 -> 16 + 2 // IPv6(16) + Port(2)
                 else -> 4 + 2  // 默认 IPv4
             }
 
             val remaining = ByteArray(addrLen)
-            var totalRead = 0
-            while (totalRead < addrLen) {
-                val n = input.read(remaining, totalRead, addrLen - totalRead)
-                if (n < 0) return false
-                totalRead += n
-            }
+            dataIn.readFully(remaining)
 
             return true
         } catch (e: Exception) {

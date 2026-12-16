@@ -91,7 +91,7 @@ class RulesFragment : Fragment() {
             .setView(container)
             .setPositiveButton("添加") { _, _ ->
                 val pkg = pkgInput.text?.toString()?.trim() ?: "*"
-                val target = targetInput.text?.toString()?.trim() ?: ""
+                val target = targetInput.text?.toString()?.trim()?.lowercase() ?: ""
                 if (target.isNotEmpty()) {
                     val type = if (target.matches(Regex("\\d+\\.\\d+\\.\\d+\\.\\d+"))) "ip" else "domain"
                     val rule = FirewallRule(

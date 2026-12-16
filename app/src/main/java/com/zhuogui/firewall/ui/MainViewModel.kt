@@ -114,6 +114,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun clearLogs() {
         viewModelScope.launch {
             repository.clearAllLogs()
+            FirewallVpnService.clearLiveConnections()
         }
     }
 

@@ -3270,7 +3270,9 @@ id btnAllowAll
 id btnBlock
 id btnBlockAll
 id btnClear
+id btnClearSearch
 id btnDelete
+id btnGroupAction
 id btnProxy
 id btnToggleVpn
 id buttonPanel
@@ -3291,6 +3293,7 @@ id checked
 id chipAll
 id chipDeduplicate
 id chipDomain
+id chipGroupByDomain
 id chipGroupMode
 id chipGroupSort
 id chipIp
@@ -3363,6 +3366,7 @@ id end
 id endToStart
 id enterAlways
 id enterAlwaysCollapsed
+id etSearch
 id exitUntilCollapsed
 id expand_activities_button
 id expanded_menu
@@ -3682,8 +3686,11 @@ id transition_scene_layoutid_cache
 id transition_transform
 id triangle
 id tvAppName
+id tvArrow
 id tvCount
 id tvEmpty
+id tvGroupCount
+id tvGroupTitle
 id tvPackage
 id tvPackageName
 id tvProtocol
@@ -3858,6 +3865,7 @@ layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
 layout item_app
 layout item_connection
+layout item_connection_group
 layout item_rule
 layout m3_alert_dialog
 layout m3_alert_dialog_actions

@@ -10419,6 +10419,7 @@ androidx.recyclerview.widget.LinearSmoothScroller:
 androidx.recyclerview.widget.LinearSnapHelper
 androidx.recyclerview.widget.ListAdapter:
     protected void <init>(androidx.recyclerview.widget.AsyncDifferConfig)
+    public java.util.List getCurrentList()
     public void submitList(java.util.List,java.lang.Runnable)
 androidx.recyclerview.widget.MessageThreadUtil$1$1
 androidx.recyclerview.widget.MessageThreadUtil$1
@@ -20946,14 +20947,11 @@ com.zhuogui.firewall.data.dao.AppInfoDao_Impl:
     public java.lang.Object update(com.zhuogui.firewall.data.entity.AppInfo,kotlin.coroutines.Continuation)
 com.zhuogui.firewall.data.dao.ConnectionLogDao:
     public abstract java.lang.Object deleteAll(kotlin.coroutines.Continuation)
-    public abstract java.lang.Object deleteOlderThan(long,kotlin.coroutines.Continuation)
     public abstract kotlinx.coroutines.flow.Flow getRecentLogs()
-com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl$5
 com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl$6
 com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl$7
 com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl:
     public java.lang.Object deleteAll(kotlin.coroutines.Continuation)
-    public java.lang.Object deleteOlderThan(long,kotlin.coroutines.Continuation)
     public kotlinx.coroutines.flow.Flow getRecentLogs()
 com.zhuogui.firewall.data.dao.FirewallRuleDao:
     public abstract java.lang.Object deleteById(long,kotlin.coroutines.Continuation)
@@ -20971,7 +20969,6 @@ com.zhuogui.firewall.data.dao.FirewallRuleDao_Impl:
     public java.lang.Object update(com.zhuogui.firewall.data.entity.FirewallRule,kotlin.coroutines.Continuation)
 com.zhuogui.firewall.data.repository.FirewallRepository:
     public final java.lang.Object clearAllLogs(kotlin.coroutines.Continuation)
-    public final java.lang.Object deleteOldLogs(long,kotlin.coroutines.Continuation)
     public final java.lang.Object deleteRuleById(long,kotlin.coroutines.Continuation)
     public final java.lang.Object getAppByPackage(java.lang.String,kotlin.coroutines.Continuation)
     public final java.lang.Object getBlockRulesForPackage(java.lang.String,kotlin.coroutines.Continuation)
@@ -20994,8 +20991,12 @@ com.zhuogui.firewall.databinding.ItemAppBinding:
 com.zhuogui.firewall.databinding.ItemConnectionBinding:
     public synthetic bridge android.view.View getRoot()
     public static com.zhuogui.firewall.databinding.ItemConnectionBinding inflate(android.view.LayoutInflater)
+com.zhuogui.firewall.databinding.ItemConnectionGroupBinding:
+    public synthetic bridge android.view.View getRoot()
+    public static com.zhuogui.firewall.databinding.ItemConnectionGroupBinding inflate(android.view.LayoutInflater)
 com.zhuogui.firewall.databinding.ItemRuleBinding
 com.zhuogui.firewall.service.FirewallVpnService$Companion:
+    public final void clearLiveConnections()
     public final kotlinx.coroutines.flow.StateFlow getLiveConnections()
     public final void setServiceInstance(com.zhuogui.firewall.service.FirewallVpnService)
 com.zhuogui.firewall.service.FirewallVpnService:
@@ -21010,6 +21011,8 @@ com.zhuogui.firewall.service.FirewallVpnService:
     private static final int VPN_MTU
     private static final java.lang.String VPN_ROUTE
     public static final synthetic kotlinx.coroutines.flow.StateFlow access$getLiveConnections$cp()
+    public static final synthetic java.lang.Object access$getLiveConnectionsLock$cp()
+    public static final synthetic kotlinx.coroutines.flow.MutableStateFlow access$get_liveConnections$cp()
     public static final synthetic void access$setServiceInstance$cp(com.zhuogui.firewall.service.FirewallVpnService)
 com.zhuogui.firewall.ui.MainViewModel$clearLogs$1
 com.zhuogui.firewall.ui.MainViewModel$deleteRuleById$1
@@ -21019,13 +21022,46 @@ com.zhuogui.firewall.ui.MainViewModel:
     public final kotlinx.coroutines.flow.StateFlow getSelectedPackage()
     public final kotlinx.coroutines.flow.StateFlow isVpnRunning()
     public final void selectPackage(java.lang.String)
-com.zhuogui.firewall.ui.adapter.ConnectionAdapter$ConnectionDiffCallback:
-    public final boolean isDeduplicated()
-com.zhuogui.firewall.ui.adapter.ConnectionAdapter:
-    public void <init>()
+com.zhuogui.firewall.ui.adapter.ConnectionAdapter$ConnectionDiffCallback
+com.zhuogui.firewall.ui.adapter.ConnectionAdapter$ConnectionViewHolder
+com.zhuogui.firewall.ui.adapter.ConnectionAdapter
+com.zhuogui.firewall.ui.adapter.ConnectionListItem$ConnectionEntry:
+    public final com.zhuogui.firewall.data.entity.ConnectionLog component1()
+    public final boolean component2()
+    public final com.zhuogui.firewall.ui.adapter.ConnectionListItem$ConnectionEntry copy(com.zhuogui.firewall.data.entity.ConnectionLog,boolean)
+    public static synthetic com.zhuogui.firewall.ui.adapter.ConnectionListItem$ConnectionEntry copy$default(com.zhuogui.firewall.ui.adapter.ConnectionListItem$ConnectionEntry,com.zhuogui.firewall.data.entity.ConnectionLog,boolean,int,java.lang.Object)
+com.zhuogui.firewall.ui.adapter.ConnectionListItem$GroupHeader:
+    public final java.lang.String component1()
+    public final java.lang.String component2()
+    public final boolean component3()
+    public final int component4()
+    public final boolean component5()
+    public final boolean component6()
+    public final com.zhuogui.firewall.ui.adapter.ConnectionListItem$GroupHeader copy(java.lang.String,java.lang.String,boolean,int,boolean,boolean)
+    public static synthetic com.zhuogui.firewall.ui.adapter.ConnectionListItem$GroupHeader copy$default(com.zhuogui.firewall.ui.adapter.ConnectionListItem$GroupHeader,java.lang.String,java.lang.String,boolean,int,boolean,boolean,int,java.lang.Object)
+com.zhuogui.firewall.ui.adapter.GroupedConnectionAdapter:
+    private static final int VIEW_TYPE_GROUP
+    private static final int VIEW_TYPE_ITEM
 com.zhuogui.firewall.ui.adapter.RuleAdapter$RuleDiffCallback
 com.zhuogui.firewall.ui.adapter.RuleAdapter$RuleViewHolder
 com.zhuogui.firewall.ui.adapter.RuleAdapter
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$FilterConfig:
+    public final java.lang.String component1()
+    public final boolean component2()
+    public final boolean component3()
+    public final java.lang.String component4()
+    public final int component5()
+    public final com.zhuogui.firewall.ui.appdetail.AppDetailFragment$FilterConfig copy(java.lang.String,boolean,boolean,java.lang.String,int)
+    public static synthetic com.zhuogui.firewall.ui.appdetail.AppDetailFragment$FilterConfig copy$default(com.zhuogui.firewall.ui.appdetail.AppDetailFragment$FilterConfig,java.lang.String,boolean,boolean,java.lang.String,int,int,java.lang.Object)
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$UiState:
+    public final java.util.List component1()
+    public final java.util.Map component2()
+    public final java.util.List component3()
+    public final int component4()
+    public final int component5()
+    public final java.lang.String component6()
+    public final com.zhuogui.firewall.ui.appdetail.AppDetailFragment$UiState copy(java.util.List,java.util.Map,java.util.List,int,int,java.lang.String)
+    public static synthetic com.zhuogui.firewall.ui.appdetail.AppDetailFragment$UiState copy$default(com.zhuogui.firewall.ui.appdetail.AppDetailFragment$UiState,java.util.List,java.util.Map,java.util.List,int,int,java.lang.String,int,java.lang.Object)
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment:
     public static final java.lang.String ARG_APP_NAME
     public static final java.lang.String ARG_PACKAGE_NAME
@@ -23113,7 +23149,6 @@ kotlin.collections.ArraysKt___ArraysKt:
     public static final java.util.Collection toCollection(float[],java.util.Collection)
     public static final java.util.Collection toCollection(int[],java.util.Collection)
     public static final java.util.Collection toCollection(long[],java.util.Collection)
-    public static final java.util.Collection toCollection(java.lang.Object[],java.util.Collection)
     public static final java.util.Collection toCollection(short[],java.util.Collection)
     public static final java.util.Collection toCollection(boolean[],java.util.Collection)
     public static final double[] toDoubleArray(java.lang.Double[])
@@ -23160,7 +23195,6 @@ kotlin.collections.ArraysKt___ArraysKt:
     public static final java.util.Set toSet(float[])
     public static final java.util.Set toSet(int[])
     public static final java.util.Set toSet(long[])
-    public static final java.util.Set toSet(java.lang.Object[])
     public static final java.util.Set toSet(short[])
     public static final java.util.Set toSet(boolean[])
     public static final short[] toShortArray(java.lang.Short[])
@@ -23813,7 +23847,6 @@ kotlin.collections.SetsKt__SetsKt:
     public static final varargs java.util.Set mutableSetOf(java.lang.Object[])
     private static final java.util.Set orEmpty(java.util.Set)
     private static final java.util.Set setOf()
-    public static final varargs java.util.Set setOf(java.lang.Object[])
     public static final java.util.Set setOfNotNull(java.lang.Object)
     public static final varargs java.util.Set setOfNotNull(java.lang.Object[])
 kotlin.collections.SetsKt___SetsKt:
@@ -24253,8 +24286,6 @@ kotlin.jvm.functions.Function22:
     public abstract java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)
 kotlin.jvm.functions.Function5:
     public abstract java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)
-kotlin.jvm.functions.Function6:
-    public abstract java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)
 kotlin.jvm.functions.Function7:
     public abstract java.lang.Object invoke(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)
 kotlin.jvm.functions.Function8:
@@ -26765,7 +26796,6 @@ kotlinx.coroutines.flow.FlowKt:
     public static final kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function3)
     public static final kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function4)
     public static final kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function5)
-    public static final kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function6)
     public static final synthetic kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow[],kotlin.jvm.functions.Function2)
     public static final kotlinx.coroutines.flow.Flow combineLatest(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function3)
     public static final kotlinx.coroutines.flow.Flow combineLatest(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function4)
@@ -27147,8 +27177,6 @@ kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__Zip
 kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$1
 kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$2$2
 kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$2
-kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$3$2
-kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$3
 kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$unsafeFlow$1
 kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$unsafeFlow$2$1
 kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$unsafeFlow$2
@@ -27180,8 +27208,23 @@ kotlinx.coroutines.flow.FlowKt__ZipKt$combineTransformUnsafe$1
 kotlinx.coroutines.flow.FlowKt__ZipKt$combineUnsafe$$inlined$unsafeFlow$1$1
 kotlinx.coroutines.flow.FlowKt__ZipKt$combineUnsafe$$inlined$unsafeFlow$1
 kotlinx.coroutines.flow.FlowKt__ZipKt$combineUnsafe$1$1
-kotlinx.coroutines.flow.FlowKt__ZipKt$nullArrayFactory$1
-kotlinx.coroutines.flow.FlowKt__ZipKt
+kotlinx.coroutines.flow.FlowKt__ZipKt:
+    public static final synthetic kotlinx.coroutines.flow.Flow combine(java.lang.Iterable,kotlin.jvm.functions.Function2)
+    public static final kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function3)
+    public static final kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function4)
+    public static final kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function5)
+    public static final synthetic kotlinx.coroutines.flow.Flow combine(kotlinx.coroutines.flow.Flow[],kotlin.jvm.functions.Function2)
+    public static final synthetic kotlinx.coroutines.flow.Flow combineTransform(java.lang.Iterable,kotlin.jvm.functions.Function3)
+    public static final kotlinx.coroutines.flow.Flow combineTransform(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function4)
+    public static final kotlinx.coroutines.flow.Flow combineTransform(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function5)
+    public static final kotlinx.coroutines.flow.Flow combineTransform(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function6)
+    public static final kotlinx.coroutines.flow.Flow combineTransform(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function7)
+    public static final synthetic kotlinx.coroutines.flow.Flow combineTransform(kotlinx.coroutines.flow.Flow[],kotlin.jvm.functions.Function3)
+    private static final synthetic kotlinx.coroutines.flow.Flow combineTransformUnsafe$FlowKt__ZipKt(kotlinx.coroutines.flow.Flow[],kotlin.jvm.functions.Function3)
+    private static final synthetic kotlinx.coroutines.flow.Flow combineUnsafe$FlowKt__ZipKt(kotlinx.coroutines.flow.Flow[],kotlin.jvm.functions.Function2)
+    public static final kotlinx.coroutines.flow.Flow flowCombine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function3)
+    public static final kotlinx.coroutines.flow.Flow flowCombineTransform(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function4)
+    public static final kotlinx.coroutines.flow.Flow zip(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlin.jvm.functions.Function3)
 kotlinx.coroutines.flow.LintKt$retry$1
 kotlinx.coroutines.flow.LintKt
 kotlinx.coroutines.flow.MutableSharedFlow:
@@ -31219,7 +31262,7 @@ androidx.core.os.LocaleListCompat:
     public final int size()
     public final java.lang.String toLanguageTags()
     public static androidx.core.os.LocaleListCompat wrap(android.os.LocaleList)
-androidx.core.os.LocaleListCompatWrapper$$InternalSyntheticThrowCCEIfNotNull$416$eabde584e09f5dbef5e5c77b987ffae1119ec566c4556bde1e78e256d6ae9d7b$0
+androidx.core.os.LocaleListCompatWrapper$$InternalSyntheticThrowCCEIfNotNull$375$eabde584e09f5dbef5e5c77b987ffae1119ec566c4556bde1e78e256d6ae9d7b$0
 androidx.core.os.LocaleListCompatWrapper
 androidx.core.os.LocaleListInterface:
     public abstract java.util.Locale get()
@@ -32190,6 +32233,7 @@ androidx.fragment.app.DefaultSpecialEffectsController$retainMatchingViews$1:
     public static java.lang.CharSequence invoke()
     public static java.lang.String invoke()
     public final java.lang.Throwable invoke(java.lang.Throwable)
+    public static java.lang.String invoke$1()
     public static void invoke$1()
 androidx.fragment.app.DefaultSpecialEffectsController$startAnimations$3$$InternalSyntheticLambda$4$339af11b1206e704eb15b0d957f7730450d4eca8534cfbbd328d1182918e4ccc$0
 androidx.fragment.app.DefaultSpecialEffectsController:
@@ -32442,8 +32486,8 @@ androidx.fragment.app.FragmentManager$OnBackStackChangedListener
 androidx.fragment.app.FragmentManager$PopBackStackState:
     public final java.lang.String mName
 androidx.fragment.app.FragmentManager
-androidx.fragment.app.FragmentManagerImpl$$InternalSyntheticThrowCCEIfNotNull$266$e0f3ede1881549229877c4748acace3710f7e337b73b379d016a256f098a3531$0
-androidx.fragment.app.FragmentManagerImpl$$InternalSyntheticThrowCCEIfNotNull$266$e0f3ede1881549229877c4748acace3710f7e337b73b379d016a256f098a3531$1
+androidx.fragment.app.FragmentManagerImpl$$InternalSyntheticThrowCCEIfNotNull$246$e0f3ede1881549229877c4748acace3710f7e337b73b379d016a256f098a3531$0
+androidx.fragment.app.FragmentManagerImpl$$InternalSyntheticThrowCCEIfNotNull$246$e0f3ede1881549229877c4748acace3710f7e337b73b379d016a256f098a3531$1
 androidx.fragment.app.FragmentManagerImpl$$InternalSyntheticThrowCCEIfNotNull$7$bf40b3645dc237d6b0f90ff0e5ebdbb0739e3c747a192d74bcabe3a7db3f86be$0
 androidx.fragment.app.FragmentManagerImpl:
     public static boolean DEBUG
@@ -32669,7 +32713,6 @@ androidx.fragment.app.FragmentViewModelLazyKt$createViewModelLazy$factoryPromise
     public final androidx.lifecycle.ViewModelStoreOwner invoke()
     public static androidx.sqlite.db.SupportSQLiteStatement invoke()
     public static androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper invoke()
-    public static java.lang.Object[] invoke()
 androidx.fragment.app.FragmentViewModelLazyKt
 androidx.fragment.app.SpecialEffectsController$$InternalSyntheticLambda$2$bb802118956b52a32a8b45899364d05cc447fe60b51c0a1711e8eabd4a0e72d2$1
 androidx.fragment.app.SpecialEffectsController$Companion:
@@ -33570,7 +33613,6 @@ androidx.recyclerview.widget.ListAdapter$1:
     public static void onCurrentListChanged()
 androidx.recyclerview.widget.ListAdapter:
     public final androidx.recyclerview.widget.ListAdapter$1 mListener
-    public abstract java.util.List getCurrentList()
     public final java.lang.Object getItem(int)
     public abstract void onCurrentListChanged()
 androidx.recyclerview.widget.OpReorderer$Callback
@@ -33648,7 +33690,6 @@ androidx.recyclerview.widget.RecyclerView$Adapter:
     public abstract void bindViewHolder()
     public abstract boolean canRestoreState()
     public abstract androidx.recyclerview.widget.RecyclerView$ViewHolder createViewHolder()
-    public abstract int getItemViewType()
     public abstract boolean hasObservers()
     public abstract boolean hasStableIds()
     public final void notifyDataSetChanged()
@@ -34710,7 +34751,7 @@ androidx.transition.ViewUtilsBase
 androidx.transition.Visibility$DisappearListener:
     public final void hideViewWhenNotCanceled()
 androidx.transition.Visibility
-androidx.transition.WindowIdApi14$$InternalSyntheticThrowCCEIfNotNull$416$80b62b579d04b6f05ec7fe3b053d883a8f6e57a8837ce76b478b0bc4968ae70b$0
+androidx.transition.WindowIdApi14$$InternalSyntheticThrowCCEIfNotNull$375$80b62b579d04b6f05ec7fe3b053d883a8f6e57a8837ce76b478b0bc4968ae70b$0
 androidx.transition.WindowIdApi14
 androidx.vectordrawable.graphics.drawable.AndroidResources:
     public static final int[] STYLEABLE_ANIMATOR
@@ -35940,6 +35981,7 @@ com.google.android.material.checkbox.MaterialCheckBox:
     public static void setUpDefaultButtonDrawableAnimationIfNeeded()
     public static void updateButtonTints()
     public static void updateIconTintIfNeeded()
+com.google.android.material.chip.Chip$$InternalSyntheticLambda$1$3a10ab577f0e677504af736d541f7e2a3818c5005bfa9534999b8c6144f27a45$0
 com.google.android.material.chip.Chip$ChipTouchHelper:
     public final int getVirtualViewAt()
     public final boolean onPerformActionForVirtualView(int,int)
@@ -36070,7 +36112,7 @@ com.google.android.material.chip.ChipDrawable:
     public static boolean shouldDrawText()
     public final void updateCompatRippleColor()
     public static void updateFrameworkCloseIconRipple()
-com.google.android.material.chip.ChipGroup$1$$InternalSyntheticThrowCCEIfNotNull$284$aa8e4165ea2e8b24c6f47136863beddc513faf820df11877c49ad6395d314b44$0
+com.google.android.material.chip.ChipGroup$1$$InternalSyntheticThrowCCEIfNotNull$264$aa8e4165ea2e8b24c6f47136863beddc513faf820df11877c49ad6395d314b44$0
 com.google.android.material.chip.ChipGroup$1:
     public static void apply()
     public static boolean canSwipeDismissView()
@@ -36185,11 +36227,11 @@ com.google.android.material.datepicker.MaterialCalendarGridView:
     public final java.util.Calendar dayCompute
     public static void gainFocus()
     public static android.view.View getChildAtPosition()
-com.google.android.material.datepicker.MaterialDatePicker$1$$InternalSyntheticThrowCCEIfNotNull$346$39829370a206952a2334ee6eccb83080b18ee9c500539c18ac4a42a37628b733$0
+com.google.android.material.datepicker.MaterialDatePicker$1$$InternalSyntheticThrowCCEIfNotNull$326$39829370a206952a2334ee6eccb83080b18ee9c500539c18ac4a42a37628b733$0
 com.google.android.material.datepicker.MaterialDatePicker$1
 com.google.android.material.datepicker.MaterialDatePicker$2
 com.google.android.material.datepicker.MaterialDatePicker$3
-com.google.android.material.datepicker.MaterialDatePicker$4$$InternalSyntheticThrowCCEIfNotNull$282$c27d39519a79423d6f913b300c78506e2fc52c072b9aabcd3e6bc28ce88e4af9$0
+com.google.android.material.datepicker.MaterialDatePicker$4$$InternalSyntheticThrowCCEIfNotNull$262$c27d39519a79423d6f913b300c78506e2fc52c072b9aabcd3e6bc28ce88e4af9$0
 com.google.android.material.datepicker.MaterialDatePicker$4
 com.google.android.material.datepicker.MaterialDatePicker:
     public static final java.lang.String CANCEL_BUTTON_TAG
@@ -36679,7 +36721,7 @@ com.google.android.material.shape.CornerTreatment
 com.google.android.material.shape.CutCornerTreatment:
     public float size
 com.google.android.material.shape.EdgeTreatment$$IA$1
-com.google.android.material.shape.EdgeTreatment$$InternalSyntheticThrowCCEIfNotNull$159$b8899b96ccfc8ecd197b1b8e17d8c41360722166bc6746f689040810b0b959ca$0
+com.google.android.material.shape.EdgeTreatment$$InternalSyntheticThrowCCEIfNotNull$225$b8899b96ccfc8ecd197b1b8e17d8c41360722166bc6746f689040810b0b959ca$0
 com.google.android.material.shape.EdgeTreatment:
     public synthetic void <init>(int,int)
     public static android.graphics.Typeface buildTypeface()
@@ -36961,7 +37003,7 @@ com.google.android.material.tabs.ElasticTabIndicatorInterpolator:
     public static float decInterp(float)
 com.google.android.material.tabs.FadeTabIndicatorInterpolator
 com.google.android.material.tabs.TabIndicatorInterpolator
-com.google.android.material.tabs.TabLayout$$InternalSyntheticThrowCCEIfNotNull$343$ba9e5b571547adfedb590bdea07d4ee67f13fe56af5349d263e1b179f4c855aa$0
+com.google.android.material.tabs.TabLayout$$InternalSyntheticThrowCCEIfNotNull$323$ba9e5b571547adfedb590bdea07d4ee67f13fe56af5349d263e1b179f4c855aa$0
 com.google.android.material.tabs.TabLayout$1
 com.google.android.material.tabs.TabLayout$AdapterChangeListener
 com.google.android.material.tabs.TabLayout$PagerAdapterObserver
@@ -36988,7 +37030,6 @@ com.google.android.material.tabs.TabLayout$Tab:
     public static com.google.android.material.tabs.TabLayout$Tab setCustomView$1()
     public static com.google.android.material.tabs.TabLayout$Tab setIcon()
     public static void setPosition()
-    public final void setText(java.lang.CharSequence)
     public final void updateView()
 com.google.android.material.tabs.TabLayout$TabLayoutOnPageChangeListener
 com.google.android.material.tabs.TabLayout$TabView:
@@ -37032,7 +37073,7 @@ com.google.android.material.tabs.TabLayout:
     public static void dispatchTabReselected()
     public static void dispatchTabSelected()
     public static void dispatchTabUnselected()
-    public static com.google.android.material.tabs.TabLayout$Tab getTabAt()
+    public final com.google.android.material.tabs.TabLayout$Tab getTabAt(int)
     public final boolean isScrollingEnabled()
     public static boolean isTabIndicatorFullWidth()
     public final com.google.android.material.tabs.TabLayout$Tab newTab()
@@ -37486,6 +37527,8 @@ com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl$2:
     private static java.lang.String createQuery$com$zhuogui$firewall$data$dao$ConnectionLogDao_Impl$3()
 com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl$3
 com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl$4
+com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl$5:
+    public static kotlin.Unit call()
 com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl$8
 com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl:
     public static void addEdge()
@@ -37497,6 +37540,7 @@ com.zhuogui.firewall.data.dao.ConnectionLogDao_Impl:
     public static void constructIndex()
     public static boolean contains()
     public final boolean containsActiveFragment(java.lang.String)
+    public static java.lang.Object deleteOlderThan()
     public static void dispatchStateChange()
     public static void dump()
     public static androidx.fragment.app.Fragment findFragmentById()
@@ -37568,6 +37612,7 @@ com.zhuogui.firewall.data.dao.FirewallRuleDao_Impl:
     public static boolean tintDrawable()
     public static boolean tintDrawableUsingColorFilter()
 com.zhuogui.firewall.data.repository.FirewallRepository:
+    public static java.lang.Object deleteOldLogs()
     public static java.lang.Object deleteRule()
     public static java.lang.Object deleteRuleByTarget()
     public static kotlinx.coroutines.flow.Flow getAllApps()
@@ -37580,7 +37625,7 @@ com.zhuogui.firewall.data.repository.FirewallRepository:
     public static java.lang.Object setAppAllowed()
     public static java.lang.Object setAppUseProxy()
 com.zhuogui.firewall.databinding.ActivityMainBinding:
-    public final androidx.coordinatorlayout.widget.CoordinatorLayout rootView
+    public static android.widget.LinearLayout getRoot()
     public static androidx.coordinatorlayout.widget.CoordinatorLayout getRoot()
 com.zhuogui.firewall.databinding.FragmentAppDetailBinding:
     public final com.google.android.material.chip.ChipGroup chipGroupMode
@@ -37590,6 +37635,7 @@ com.zhuogui.firewall.databinding.FragmentAppDetailBinding:
 com.zhuogui.firewall.databinding.FragmentAppListBinding
 com.zhuogui.firewall.databinding.ItemAppBinding
 com.zhuogui.firewall.databinding.ItemConnectionBinding
+com.zhuogui.firewall.databinding.ItemConnectionGroupBinding
 com.zhuogui.firewall.service.FirewallVpnService$Companion
 com.zhuogui.firewall.service.FirewallVpnService$logConnection$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -37644,7 +37690,6 @@ com.zhuogui.firewall.ui.MainViewModel:
     public final kotlinx.coroutines.flow.StateFlow isVpnRunning
     public final kotlinx.coroutines.flow.StateFlow selectedPackage
     public final void addRule(com.zhuogui.firewall.data.entity.FirewallRule)
-    public static void deleteRule()
     public static void deleteRuleByTarget()
     public static kotlinx.coroutines.flow.StateFlow getAllApps()
     public static kotlinx.coroutines.flow.StateFlow getAllRules()
@@ -37664,50 +37709,83 @@ com.zhuogui.firewall.ui.adapter.AppAdapter$AppViewHolder:
 com.zhuogui.firewall.ui.adapter.AppAdapter:
     public static void onBindViewHolder$3()
     public static com.zhuogui.firewall.ui.adapter.AppAdapter$AppViewHolder onCreateViewHolder()
-com.zhuogui.firewall.ui.adapter.ConnectionAdapter$ConnectionDiffCallback:
+com.zhuogui.firewall.ui.adapter.ConnectionListItem$ConnectionEntry:
+    public static com.zhuogui.firewall.data.entity.ConnectionLog getLog()
+    public static boolean isIndented()
+com.zhuogui.firewall.ui.adapter.ConnectionListItem$GroupHeader:
+    public static boolean getAllBlocked()
+    public static int getCount()
+    public static java.lang.String getDisplayName()
+    public static java.lang.String getGroupKey()
+    public static boolean isExpanded()
+    public static boolean isIpGroup()
+com.zhuogui.firewall.ui.adapter.GroupedConnectionAdapter$Companion
+com.zhuogui.firewall.ui.adapter.GroupedConnectionAdapter$DiffCallback:
     public static boolean areContentsTheSame$1()
     public static boolean areItemsTheSame$1()
-    public static void setDeduplicated()
-com.zhuogui.firewall.ui.adapter.ConnectionAdapter$ConnectionViewHolder$$InternalSyntheticLambda$3$29850e3b32728d224d325faeb928d1026b893994bd63bfc073dbfa3d630c852c$1
-com.zhuogui.firewall.ui.adapter.ConnectionAdapter$ConnectionViewHolder:
+com.zhuogui.firewall.ui.adapter.GroupedConnectionAdapter$GroupViewHolder$$InternalSyntheticLambda$3$530fd7face2a38d5e271f56efa7534cc88f70a3cdfc1959e8df1b93ff56e523d$1
+com.zhuogui.firewall.ui.adapter.GroupedConnectionAdapter$GroupViewHolder:
     public static void bind$1()
-com.zhuogui.firewall.ui.adapter.ConnectionAdapter:
-    public boolean isDeduplicated
-    public static void onBindViewHolder$4()
-    public static com.zhuogui.firewall.ui.adapter.ConnectionAdapter$ConnectionViewHolder onCreateViewHolder()
-    public static void setDeduplicated()
+com.zhuogui.firewall.ui.adapter.GroupedConnectionAdapter$ItemViewHolder$$InternalSyntheticLambda$3$5e1ac536ab0a57a1d923aff5594e5ca2e952489e5784053fdc59e04c60080a5b$1
+com.zhuogui.firewall.ui.adapter.GroupedConnectionAdapter$ItemViewHolder:
+    public static void bind$2()
+com.zhuogui.firewall.ui.adapter.GroupedConnectionAdapter:
+    public static final androidx.profileinstaller.ProfileInstaller$2 Companion
+    static void <clinit>()
     public static void setDisplayMode()
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$2$281c22e3734e76c1a23a219e01bfd1c8bc46c48b17938f8b85b2d55875596cd9$1
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$2$281c22e3734e76c1a23a219e01bfd1c8bc46c48b17938f8b85b2d55875596cd9$2
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$2$281c22e3734e76c1a23a219e01bfd1c8bc46c48b17938f8b85b2d55875596cd9$3
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$622ed22f12a730e37f2be0fd94e795e7ba0b791a3cc7f59a881fefeaff54c303$0
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$2$281c22e3734e76c1a23a219e01bfd1c8bc46c48b17938f8b85b2d55875596cd9$4
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$2$281c22e3734e76c1a23a219e01bfd1c8bc46c48b17938f8b85b2d55875596cd9$5
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$19107a2497e786a392f948345ea4001e1f487198125a4f9029605f6fac46fb4a$0
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$683124615d7fc9a73a3fa53a9fd325b2dfaa06475a080744c6d52d3b9b9b76e0$0
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$683124615d7fc9a73a3fa53a9fd325b2dfaa06475a080744c6d52d3b9b9b76e0$1
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$683124615d7fc9a73a3fa53a9fd325b2dfaa06475a080744c6d52d3b9b9b76e0$2
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$7ef577e62f97adee86e22da049da99ff41dc95a2f648479670a41f7dbb8a1a59$0
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$af2fb2906636f080aa4839bc1a0a4b9d6cae64b0f6a72b55bb2a4abb930e117e$0
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$af2fb2906636f080aa4839bc1a0a4b9d6cae64b0f6a72b55bb2a4abb930e117e$1
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$af2fb2906636f080aa4839bc1a0a4b9d6cae64b0f6a72b55bb2a4abb930e117e$2
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$$InternalSyntheticLambda$3$d88b72662095c66a645b73a573e786b3542607c5b3e6cc4a157470c993615b84$0
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$Companion
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$FilterConfig:
+    public static int getActiveTab()
+    public static boolean getDedup()
+    public static boolean getGroup()
+    public static java.lang.String getMode()
+    public static java.lang.String getSort()
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$UiState:
+    public static int getAllowedCount()
+    public static int getBlockedCount()
+    public static java.util.Map getGroupLogs()
+    public static java.util.List getItems()
+    public static java.lang.String getMode()
+    public static java.util.List getVisibleLogs()
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$applySort$$inlined$compareBy$1
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$applySort$$inlined$compareBy$2
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$applySort$$inlined$sortedByDescending$1
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$applySort$$inlined$thenByDescending$2
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$3
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$4
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$7$1$1:
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$buildUiState$$inlined$compareBy$1
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$buildUiState$$inlined$thenBy$1
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$buildUiState$dedupKey$1
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$12$1$1:
     public int label
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$8
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$9$2:
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$13
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$14$1:
     public int label
     public static java.lang.Object invoke$4()
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$9$invokeSuspend$$inlined$combine$1$2
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$9$invokeSuspend$$inlined$combine$1$3:
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$14$2:
+    public int label
     public static java.lang.Object invoke$5()
-    public final java.lang.Object invoke$6()
-com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$9:
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$14$filterStateFlow$1:
+    public int label
+    public static java.lang.Object invoke$6()
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$14:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$3
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$4
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$5
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$6
+com.zhuogui.firewall.ui.appdetail.AppDetailFragment$onViewCreated$7
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$showConnectionDetails$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$special$$inlined$viewModels$default$1:
@@ -37719,15 +37797,14 @@ com.zhuogui.firewall.ui.appdetail.AppDetailFragment$special$$inlined$viewModels$
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment$viewModel$2
 com.zhuogui.firewall.ui.appdetail.AppDetailFragment:
     public static final androidx.profileinstaller.ProfileInstaller$2 Companion
-    static void <clinit>()
     public static java.util.List applySort()
-    public static void blockConnection()
+    public static com.zhuogui.firewall.ui.appdetail.AppDetailFragment$UiState buildUiState()
     public static com.zhuogui.firewall.databinding.FragmentAppDetailBinding getBinding()
     public static long ipToSortKey()
     public static void setupModeChips()
     public static void setupSortChips()
     public static void showConnectionDetails()
-    public static void unblockConnection()
+    public static void toggleGroupBlock()
     public static void updateEmptyState()
 com.zhuogui.firewall.ui.apps.AppListFragment$$InternalSyntheticLambda$1$f8c5218ec5d785685f85947cd98d5d327c38348f8e5fdf9c47d5ae44d0e9719a$1
 com.zhuogui.firewall.ui.apps.AppListFragment$$InternalSyntheticLambda$1$f8c5218ec5d785685f85947cd98d5d327c38348f8e5fdf9c47d5ae44d0e9719a$2
@@ -37776,15 +37853,9 @@ kotlin.Pair:
     public static java.lang.Object component2()
     public static java.lang.Object getFirst()
     public static java.lang.Object getSecond()
-kotlin.Result$Companion
-kotlin.Result:
-    public static final androidx.profileinstaller.ProfileInstaller$2 Companion
-    static void <clinit>()
-kotlin.ResultKt
-kotlin.SafePublicationLazyImpl$$InternalSyntheticBackportWithForwarding$1$c8bcab98836025e86a32ae434ea49a122413c117ff16708b4fda560764723aa2$0
-kotlin.SafePublicationLazyImpl$Companion:
-    public static final int access$computeHashSize(kotlin.SafePublicationLazyImpl$Companion,int)
-    public static final int access$computeShift(kotlin.SafePublicationLazyImpl$Companion,int)
+kotlin.Result$Companion:
+    public static final int access$computeHashSize(kotlin.Result$Companion,int)
+    public static final int access$computeShift(kotlin.Result$Companion,int)
     public static int addFailReason()
     public static void checkElementIndex$kotlin_stdlib()
     public static void checkPositionIndex$kotlin_stdlib()
@@ -37803,6 +37874,12 @@ kotlin.SafePublicationLazyImpl$Companion:
     public static long updateHead(int,long)
     public static long updateTail()
     public static long wo()
+kotlin.Result:
+    public static final kotlin.Result$Companion Companion
+    static void <clinit>()
+kotlin.ResultKt
+kotlin.SafePublicationLazyImpl$$InternalSyntheticBackportWithForwarding$1$c8bcab98836025e86a32ae434ea49a122413c117ff16708b4fda560764723aa2$0
+kotlin.SafePublicationLazyImpl$Companion
 kotlin.SafePublicationLazyImpl
 kotlin.SynchronizedLazyImpl:
     public final boolean isInitialized()
@@ -37829,7 +37906,7 @@ kotlin.collections.AbstractList$IteratorImpl
 kotlin.collections.AbstractList$ListIteratorImpl
 kotlin.collections.AbstractList$SubList
 kotlin.collections.AbstractList:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     static void <clinit>()
     public void <init>()
     public final void add(int,java.lang.Object)
@@ -37849,7 +37926,7 @@ kotlin.collections.ArrayAsCollection:
     public static int getSize()
 kotlin.collections.ArrayDeque$Companion
 kotlin.collections.ArrayDeque:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public static void addFirst()
     public static void copyElements()
     public final int decremented(int)
@@ -37862,7 +37939,6 @@ kotlin.collections.ArraysKt__ArraysKt
 kotlin.collections.ArraysKt___ArraysJvmKt
 kotlin.collections.ArraysKt___ArraysKt:
     public static synthetic void copyInto$default(java.lang.Object[],java.lang.Object[],int,int,int)
-    public static byte[] copyOfRange(byte[],int)
     public static final int getLastIndex(java.lang.Object[])
     public static java.lang.Object getOrNull(int,java.lang.Object[])
 kotlin.collections.ArraysUtilJVM
@@ -37914,7 +37990,7 @@ kotlin.collections.SetsKt___SetsKt
 kotlin.collections.builders.AbstractMapBuilderEntrySet
 kotlin.collections.builders.ListBuilder$Companion
 kotlin.collections.builders.ListBuilder:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public static java.util.List build()
     public static boolean contentEquals()
     public static void ensureCapacityInternal()
@@ -37931,7 +38007,7 @@ kotlin.collections.builders.MapBuilder$Itr
 kotlin.collections.builders.MapBuilder$KeysItr
 kotlin.collections.builders.MapBuilder$ValuesItr
 kotlin.collections.builders.MapBuilder:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public final java.lang.Object[] allocateValuesArray()
     public static void compact()
     public static boolean contentEquals()
@@ -37966,14 +38042,13 @@ kotlin.collections.builders.MapBuilderValues:
     public final int size$kotlin$collections$AbstractMutableCollection()
 kotlin.collections.builders.SetBuilder$Companion
 kotlin.collections.builders.SetBuilder:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public static java.util.Set build()
 kotlin.comparisons.ComparisonsKt
 kotlin.comparisons.ComparisonsKt__ComparisonsKt
 kotlin.comparisons.ComparisonsKt___ComparisonsJvmKt
 kotlin.comparisons.ComparisonsKt___ComparisonsKt
-kotlin.concurrent.ThreadsKt$$InternalSyntheticThrowCCEIfNotNull$354$2550c3de44e28749ba0269cd11ceb45e63522cc179747c75675396dc229bfe34$0
-kotlin.concurrent.ThreadsKt$$InternalSyntheticThrowCCEIfNotNull$354$2550c3de44e28749ba0269cd11ceb45e63522cc179747c75675396dc229bfe34$1
+kotlin.concurrent.ThreadsKt$$InternalSyntheticThrowCCEIfNotNull$334$2550c3de44e28749ba0269cd11ceb45e63522cc179747c75675396dc229bfe34$0
 kotlin.concurrent.ThreadsKt:
     public static int compare(int,int)
     public static final java.lang.Object coroutineScope(kotlin.jvm.functions.Function2,kotlin.coroutines.Continuation)
@@ -38010,7 +38085,7 @@ kotlin.coroutines.AbstractCoroutineContextKey:
     public final kotlin.coroutines.CoroutineContext$Element tryCast$kotlin_stdlib(kotlin.coroutines.CoroutineContext$Element)
 kotlin.coroutines.CombinedContext$toString$1:
     public final kotlin.coroutines.CoroutineContext invoke()
-    public static java.lang.String invoke$3()
+    public static java.lang.String invoke$4()
 kotlin.coroutines.CombinedContext:
     public final boolean contains(kotlin.coroutines.CoroutineContext$Element)
     public static boolean containsAll()
@@ -38074,7 +38149,7 @@ kotlin.jvm.internal.CallableReference:
     public abstract java.lang.String getSignature()
 kotlin.jvm.internal.ClassReference$Companion
 kotlin.jvm.internal.ClassReference:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public static final java.util.HashMap classFqNames
     public static final java.util.HashMap primitiveFqNames
     public static final java.util.HashMap primitiveWrapperFqNames
@@ -38114,7 +38189,7 @@ kotlin.random.Random:
     public abstract int nextInt$1()
 kotlin.ranges.IntProgression$Companion
 kotlin.ranges.IntProgression:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     static void <clinit>()
     public static int getFirst()
     public static int getLast()
@@ -38122,7 +38197,7 @@ kotlin.ranges.IntProgression:
     public final kotlin.ranges.IntProgressionIterator iterator()
 kotlin.ranges.IntRange$Companion
 kotlin.ranges.IntRange:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public static boolean contains()
     public static java.lang.Integer getEndInclusive()
     public static java.lang.Integer getStart()
@@ -38171,9 +38246,9 @@ kotlin.text.StringsKt__RegexExtensionsJVMKt
 kotlin.text.StringsKt__StringBuilderJVMKt
 kotlin.text.StringsKt__StringNumberConversionsJVMKt
 kotlin.text.StringsKt__StringsJVMKt
-kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$2$$InternalSyntheticThrowCCEIfNotNull$356$2a9cabaeba8cff23b3b97ac126c8c7e9f38d0f15636127e413b8f17ac96b01a2$0
-kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$2$$InternalSyntheticThrowCCEIfNotNull$356$2a9cabaeba8cff23b3b97ac126c8c7e9f38d0f15636127e413b8f17ac96b01a2$1
-kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$2$$InternalSyntheticThrowCCEIfNotNull$356$2a9cabaeba8cff23b3b97ac126c8c7e9f38d0f15636127e413b8f17ac96b01a2$2
+kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$2$$InternalSyntheticThrowCCEIfNotNull$336$2a9cabaeba8cff23b3b97ac126c8c7e9f38d0f15636127e413b8f17ac96b01a2$0
+kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$2$$InternalSyntheticThrowCCEIfNotNull$336$2a9cabaeba8cff23b3b97ac126c8c7e9f38d0f15636127e413b8f17ac96b01a2$1
+kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$2$$InternalSyntheticThrowCCEIfNotNull$336$2a9cabaeba8cff23b3b97ac126c8c7e9f38d0f15636127e413b8f17ac96b01a2$2
 kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$2:
     public static kotlin.Pair invoke()
     public final kotlin.coroutines.CoroutineContext invoke()
@@ -38270,7 +38345,7 @@ kotlinx.coroutines.CoroutineExceptionHandler:
     public abstract void handleException(kotlin.coroutines.CoroutineContext,java.lang.Throwable)
 kotlinx.coroutines.CoroutineExceptionHandlerKt
 kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$27$db4fcf294f73e0414b61d779f72a560fad56831e560e6b71def36fecaf64a8d1$0
-kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$416$a7d8b984f14ef6811fc36f0d030a1c8a7f27075d192601697212118d266ca07a$0
+kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$375$a7d8b984f14ef6811fc36f0d030a1c8a7f27075d192601697212118d266ca07a$0
 kotlinx.coroutines.CoroutineId$Key
 kotlinx.coroutines.CoroutineId
 kotlinx.coroutines.CoroutineName$Key
@@ -38317,13 +38392,16 @@ kotlinx.coroutines.DispatchedTaskKt$$InternalSyntheticThrowCCEIfNotNull$23$b26ad
 kotlinx.coroutines.DispatchedTaskKt$$InternalSyntheticThrowCCEIfNotNull$7$c8fdd4a9bccbe024e2012674b4bb677cd8ef528ec18d0ad2f75091054e33e7ea$0
 kotlinx.coroutines.DispatchedTaskKt:
     public static final java.util.concurrent.CancellationException CancellationException(java.lang.String,java.lang.Throwable)
-    public static synthetic void cancel$default(kotlin.coroutines.CoroutineContext)
+    public static final synthetic kotlin.jvm.functions.Function0 access$nullArrayFactory()
+    public static final void cancel(kotlin.coroutines.CoroutineContext,java.util.concurrent.CancellationException)
+    public static void cancel$default(kotlin.coroutines.CoroutineContext)
     public static synthetic void cancel$default(kotlinx.coroutines.Job)
     public static final void cancelConsumed(kotlinx.coroutines.channels.ReceiveChannel,java.lang.Throwable)
     public static synthetic void close$default(kotlinx.coroutines.channels.Channel)
-    public static java.lang.Object constructor-impl$default()
+    public static final kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$3 combine(kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.Flow,kotlinx.coroutines.flow.StateFlowImpl,kotlinx.coroutines.flow.StateFlowImpl,kotlin.jvm.functions.Function6)
     public static final java.lang.Object emitAll(kotlinx.coroutines.flow.FlowCollector,kotlinx.coroutines.channels.Channel,kotlin.coroutines.Continuation)
     public static final void ensureActive(kotlinx.coroutines.Job)
+    public static final kotlin.jvm.functions.Function0 nullArrayFactory$FlowKt__ZipKt()
 kotlinx.coroutines.DispatcherExecutor
 kotlinx.coroutines.Dispatchers:
     public static final kotlinx.coroutines.Dispatchers INSTANCE
@@ -38514,12 +38592,12 @@ kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticBackportWithForwar
 kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticBackportWithForwarding$1$915ab5c5529a590134b6663803c3baef534b6f092225c1a2ebcbf37de2182de5$0
 kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticBackportWithForwarding$1$f6bb09bb3c0bba5d303aaa34459cabba537dfaac06189a50bc11ce4f5cc501c6$0
 kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticBackportWithForwarding$2$41641a56641855d807a333abf897296fa2531140a0b21ecf112eca7ca5040b4f$0
-kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$145$ede10579b622c50962ff73dd2f82c141abf9f8a33531ab07fe72fe1a6b92cb41$0
-kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$145$ede10579b622c50962ff73dd2f82c141abf9f8a33531ab07fe72fe1a6b92cb41$1
-kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$145$ede10579b622c50962ff73dd2f82c141abf9f8a33531ab07fe72fe1a6b92cb41$2
-kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$147$1bb6e5cf839f3124517897dcbfa0502b9b5985320d9fac2dcb2d5f0b0cf2bdf9$0
-kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$153$477558f47305b46a97e98327e82dc157ded03b2c689ba9650782ad95656735aa$0
-kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$153$477558f47305b46a97e98327e82dc157ded03b2c689ba9650782ad95656735aa$1
+kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$143$ede10579b622c50962ff73dd2f82c141abf9f8a33531ab07fe72fe1a6b92cb41$0
+kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$143$ede10579b622c50962ff73dd2f82c141abf9f8a33531ab07fe72fe1a6b92cb41$1
+kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$143$ede10579b622c50962ff73dd2f82c141abf9f8a33531ab07fe72fe1a6b92cb41$2
+kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$145$1bb6e5cf839f3124517897dcbfa0502b9b5985320d9fac2dcb2d5f0b0cf2bdf9$0
+kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$156$477558f47305b46a97e98327e82dc157ded03b2c689ba9650782ad95656735aa$0
+kotlinx.coroutines.channels.BufferedChannel$$InternalSyntheticThrowCCEIfNotNull$156$477558f47305b46a97e98327e82dc157ded03b2c689ba9650782ad95656735aa$1
 kotlinx.coroutines.channels.BufferedChannel$BufferedChannelIterator:
     public static java.lang.Object hasNextOnNoWaiterSuspend()
     public static boolean onClosedHasNext()
@@ -38591,7 +38669,7 @@ kotlinx.coroutines.channels.ChannelIterator
 kotlinx.coroutines.channels.ChannelKt
 kotlinx.coroutines.channels.ChannelResult$Companion
 kotlinx.coroutines.channels.ChannelResult:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public static final synthetic kotlinx.coroutines.channels.ChannelResult$Failed access$getFailed$cp()
     public static final java.lang.Object getOrNull-impl(java.lang.Object)
     public static synthetic java.lang.Object unbox-impl()
@@ -38636,19 +38714,25 @@ kotlinx.coroutines.flow.FlowKt__DistinctKt$defaultAreEquivalent$1:
     public static java.lang.Boolean invoke$5()
 kotlinx.coroutines.flow.FlowKt__DistinctKt
 kotlinx.coroutines.flow.FlowKt__EmittersKt
-kotlinx.coroutines.flow.FlowKt__MergeKt$mapLatest$1
+kotlinx.coroutines.flow.FlowKt__MergeKt$mapLatest$1:
+    public final java.lang.Object invoke$7()
+    public static java.lang.Object invoke$8()
 kotlinx.coroutines.flow.FlowKt__MergeKt:
     public static final int DEFAULT_CONCURRENCY
 kotlinx.coroutines.flow.FlowKt__ReduceKt
 kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharing$1$1:
     public int label
-    public static java.lang.Object invoke$7()
+    public static java.lang.Object invoke$9()
 kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharing$1$2$WhenMappings
 kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharing$1$2:
-    public static java.lang.Object invoke$8()
+    public static java.lang.Object invoke$10()
 kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharing$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 kotlinx.coroutines.flow.FlowKt__ShareKt
+kotlinx.coroutines.flow.FlowKt__ZipKt$combine$$inlined$combineUnsafe$FlowKt__ZipKt$3$2
+kotlinx.coroutines.flow.FlowKt__ZipKt$nullArrayFactory$1:
+    public static java.lang.Void invoke()
+kotlinx.coroutines.flow.FlowKt__ZipKt
 kotlinx.coroutines.flow.MutableSharedFlow:
     public abstract kotlinx.coroutines.flow.internal.SubscriptionCountStateFlow getSubscriptionCount()
 kotlinx.coroutines.flow.MutableStateFlow:
@@ -38688,7 +38772,7 @@ kotlinx.coroutines.flow.StartedLazily$command$1$1
 kotlinx.coroutines.flow.StartedLazily$command$1:
     public final java.lang.Object invoke$2()
 kotlinx.coroutines.flow.StartedLazily
-kotlinx.coroutines.flow.StateFlowImpl$$InternalSyntheticThrowCCEIfNotNull$371$f1d1f40a1c8fc04c0a8d71575b6c25dc238f9224ed939db2b509a92e2c81cbda$0
+kotlinx.coroutines.flow.StateFlowImpl$$InternalSyntheticThrowCCEIfNotNull$351$f1d1f40a1c8fc04c0a8d71575b6c25dc238f9224ed939db2b509a92e2c81cbda$0
 kotlinx.coroutines.flow.StateFlowImpl:
     public static kotlinx.coroutines.flow.StateFlowSlot createSlot()
     public static kotlinx.coroutines.flow.StateFlowSlot[] createSlotArray()
@@ -38715,7 +38799,7 @@ kotlinx.coroutines.flow.internal.AbstractSharedFlow:
 kotlinx.coroutines.flow.internal.ChannelFlow$collect$2:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 kotlinx.coroutines.flow.internal.ChannelFlow$collectToFun$1:
-    public static java.lang.Object invoke$9()
+    public static java.lang.Object invoke$11()
 kotlinx.coroutines.flow.internal.ChannelFlow:
     public abstract java.lang.String additionalToStringProps()
     public abstract java.lang.Object collect(kotlinx.coroutines.flow.FlowCollector,kotlin.coroutines.Continuation)
@@ -38755,12 +38839,12 @@ kotlinx.coroutines.flow.internal.SafeCollector:
     public static void checkContext()
     public static void exceptionTransparencyViolated()
 kotlinx.coroutines.flow.internal.SafeCollectorKt$emitFun$1:
-    public final java.lang.Object invoke$6()
+    public final java.lang.Object invoke$7()
 kotlinx.coroutines.flow.internal.SafeCollector_commonKt$checkContext$result$1
 kotlinx.coroutines.flow.internal.SafeCollector_commonKt
 kotlinx.coroutines.flow.internal.StackFrameContinuation:
     public final java.lang.StackTraceElement getStackTraceElement()
-kotlinx.coroutines.flow.internal.SubscriptionCountStateFlow$$InternalSyntheticThrowCCEIfNotNull$371$ffcfa4f82e29f6834225455b3719d210af4f92858562d09072208ce60b33a7c6$0
+kotlinx.coroutines.flow.internal.SubscriptionCountStateFlow$$InternalSyntheticThrowCCEIfNotNull$351$ffcfa4f82e29f6834225455b3719d210af4f92858562d09072208ce60b33a7c6$0
 kotlinx.coroutines.flow.internal.SubscriptionCountStateFlow:
     public final int bufferCapacity
     public final int onBufferOverflow
@@ -38813,7 +38897,7 @@ kotlinx.coroutines.flow.internal.SubscriptionCountStateFlow:
     public static long updateNewCollectorIndexLocked$kotlinx_coroutines_core()
     public static long updateNewCollectorIndexLocked$kotlinx_coroutines_core$kotlinx$coroutines$flow$SharedFlowImpl()
 kotlinx.coroutines.flow.internal.UndispatchedContextCollector$emitRef$1:
-    public static java.lang.Object invoke$10()
+    public static java.lang.Object invoke$12()
 kotlinx.coroutines.flow.internal.UndispatchedContextCollector
 kotlinx.coroutines.internal.AtomicOp$$InternalSyntheticBackportWithForwarding$2$399055f1c2778acb3951bf3e69aab81d5c84c7d699f4c7bd8860250e2c11fde1$0
 kotlinx.coroutines.internal.AtomicOp:
@@ -38867,17 +38951,18 @@ kotlinx.coroutines.internal.ExceptionsConstructorKt$safeCtor$1
 kotlinx.coroutines.internal.ExceptionsConstructorKt
 kotlinx.coroutines.internal.FastServiceLoader
 kotlinx.coroutines.internal.FastServiceLoaderKt
-kotlinx.coroutines.internal.InlineList
-kotlinx.coroutines.internal.LimitedDispatcher$Worker
-kotlinx.coroutines.internal.LimitedDispatcher:
-    public final synthetic kotlinx.coroutines.Delay $$delegate_0
-kotlinx.coroutines.internal.LimitedDispatcherKt:
+kotlinx.coroutines.internal.InlineList:
     public static synthetic androidx.fragment.app.Fragment$InstantiationException callUndeliveredElementCatchingException$default(kotlin.jvm.functions.Function1,java.lang.Object)
     public static final void checkParallelism(int)
+    public static java.lang.Object constructor-impl$default()
     public static final int systemProp(int,int,int,java.lang.String)
     public static final java.lang.String systemProp(java.lang.String)
     public static final boolean systemProp(java.lang.String,boolean)
     public static synthetic long systemProp$default(java.lang.String,long)
+kotlinx.coroutines.internal.LimitedDispatcher$Worker
+kotlinx.coroutines.internal.LimitedDispatcher:
+    public final synthetic kotlinx.coroutines.Delay $$delegate_0
+kotlinx.coroutines.internal.LimitedDispatcherKt
 kotlinx.coroutines.internal.LockFreeLinkedListHead
 kotlinx.coroutines.internal.LockFreeLinkedListKt:
     public static final java.lang.Object getCONDITION_FALSE()
@@ -38905,7 +38990,7 @@ kotlinx.coroutines.internal.LockFreeTaskQueue$$InternalSyntheticBackportWithForw
 kotlinx.coroutines.internal.LockFreeTaskQueueCore$$InternalSyntheticBackportWithForwarding$2$7462db117c76b837bf4e5edf4b0c429120e865cbdac984d255c545faeba94ef0$0
 kotlinx.coroutines.internal.LockFreeTaskQueueCore$Companion
 kotlinx.coroutines.internal.LockFreeTaskQueueCore:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public static kotlinx.coroutines.internal.LockFreeTaskQueueCore allocateNextCopy()
     public static kotlinx.coroutines.internal.LockFreeTaskQueueCore allocateOrGetNextCopy()
     public static kotlinx.coroutines.internal.LockFreeTaskQueueCore fillPlaceholder()
@@ -38933,11 +39018,11 @@ kotlinx.coroutines.internal.StackTraceRecoveryKt:
 kotlinx.coroutines.internal.Symbol
 kotlinx.coroutines.internal.SystemPropsKt
 kotlinx.coroutines.internal.SystemPropsKt__SystemProps_commonKt
-kotlinx.coroutines.internal.ThreadContextKt$countAll$1$$InternalSyntheticThrowCCEIfNotNull$416$0ee3fc021eff07e576417283c3f649d0bfd81e5c7dde16b0af94b2ddc784bfa2$0
-kotlinx.coroutines.internal.ThreadContextKt$countAll$1$$InternalSyntheticThrowCCEIfNotNull$416$0ee3fc021eff07e576417283c3f649d0bfd81e5c7dde16b0af94b2ddc784bfa2$2
+kotlinx.coroutines.internal.ThreadContextKt$countAll$1$$InternalSyntheticThrowCCEIfNotNull$375$0ee3fc021eff07e576417283c3f649d0bfd81e5c7dde16b0af94b2ddc784bfa2$0
+kotlinx.coroutines.internal.ThreadContextKt$countAll$1$$InternalSyntheticThrowCCEIfNotNull$375$0ee3fc021eff07e576417283c3f649d0bfd81e5c7dde16b0af94b2ddc784bfa2$2
 kotlinx.coroutines.internal.ThreadContextKt$countAll$1:
     public static kotlinx.coroutines.internal.ThreadState invoke()
-    public static java.lang.Object invoke$11()
+    public static java.lang.Object invoke$13()
     public static void invoke$4()
 kotlinx.coroutines.internal.ThreadContextKt$findOne$1
 kotlinx.coroutines.internal.ThreadContextKt$updateState$1
@@ -38986,7 +39071,7 @@ kotlinx.coroutines.scheduling.CoroutineScheduler$Worker:
 kotlinx.coroutines.scheduling.CoroutineScheduler$WorkerState$EnumUnboxingLocalUtility
 kotlinx.coroutines.scheduling.CoroutineScheduler$WorkerState
 kotlinx.coroutines.scheduling.CoroutineScheduler:
-    public static final kotlin.SafePublicationLazyImpl$Companion Companion
+    public static final kotlin.Result$Companion Companion
     public static boolean addToGlobalQueue()
     public static kotlinx.coroutines.scheduling.Task createTask()
     public final kotlinx.coroutines.scheduling.CoroutineScheduler$Worker currentWorker()

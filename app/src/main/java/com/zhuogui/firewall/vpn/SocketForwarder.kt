@@ -346,15 +346,28 @@ class SocketForwarder(
         }
 
         private fun sendData(data: ByteArray) {
-            val response = PacketHandler.buildTcpPacket(
-                srcIp = dstIp, srcPort = dstPort,
-                dstIp = srcIp, dstPort = srcPort,
-                seq = serverSeq, ack = serverAck,
-                flags = 0x18.toByte(), // PSH | ACK
-                payload = data
-            )
-            serverSeq += data.size
-            tunWrite(ByteBuffer.wrap(response))
+            val maxSegmentSize = 1400
+            var offset = 0
+            while (offset < data.size) {
+                val chunkSize = minOf(maxSegmentSize, data.size - offset)
+                val chunk = if (offset == 0 && chunkSize == data.size) {
+                    data
+                } else {
+                    data.copyOfRange(offset, offset + chunkSize)
+                }
+                val isLast = (offset + chunkSize >= data.size)
+                val flags = if (isLast) 0x18.toByte() else 0x10.toByte() // 末尾分片带 PSH|ACK，其余带 ACK
+                val response = PacketHandler.buildTcpPacket(
+                    srcIp = dstIp, srcPort = dstPort,
+                    dstIp = srcIp, dstPort = srcPort,
+                    seq = serverSeq, ack = serverAck,
+                    flags = flags,
+                    payload = chunk
+                )
+                serverSeq += chunkSize
+                tunWrite(ByteBuffer.wrap(response))
+                offset += chunkSize
+            }
         }
 
         private fun sendFinAck() {
