@@ -123,6 +123,26 @@ class SocketForwarder(
         var remoteSocket: Socket? = null
         val active = AtomicBoolean(true)
         private val pendingClientData = ArrayList<ByteArray>()
+        @Volatile
+        var domain: String? = ConnectionManager.getDomainForIp(dstIp)
+        private val hasLogged = AtomicBoolean(false)
+
+        private fun logOnce(status: String) {
+            if (hasLogged.compareAndSet(false, true)) {
+                val resolvedDomain = domain ?: ConnectionManager.getDomainForIp(dstIp)
+                val finalLog = com.zhuogui.firewall.data.entity.ConnectionLog(
+                    packageName = packageName,
+                    appName = appName,
+                    destIp = dstIp,
+                    destPort = dstPort,
+                    destDomain = resolvedDomain,
+                    protocol = "TCP",
+                    blocked = (status == "BLOCKED"),
+                    status = status
+                )
+                com.zhuogui.firewall.service.FirewallVpnService.serviceInstance?.logConnection(finalLog)
+            }
+        }
 
         fun connectRemote() {
             // 1. 立即向客户端发送 SYN-ACK 建立 TCP 连接，使用户态 socket 变为 ESTABLISHED 状态
@@ -154,10 +174,12 @@ class SocketForwarder(
                         } catch (_: Exception) {}
                     }
 
-                    // 3. 安全审计：如果检测出真实包名已被列入黑名单，则立即斩断连接
-                    // （由系统服务层判定 checkBlocked，避免黑客应用伪装）
+                    // 3. 安全审计：检测真实包名及域名/IP是否被列入黑名单，若是则立即斩断连接
                     val db = com.zhuogui.firewall.ZhuoguiApp.instance.database
-                    val isBlocked = try {
+                    val currentDomain = domain ?: ConnectionManager.getDomainForIp(dstIp)
+                    val isBlockedByRules = com.zhuogui.firewall.service.FirewallVpnService.serviceInstance
+                        ?.isConnectionBlocked(packageName, dstIp, currentDomain) ?: false
+                    val isBlocked = isBlockedByRules || try {
                         kotlinx.coroutines.runBlocking {
                             val app = db.appInfoDao().getByPackage(packageName)
                             app?.allowed == false
@@ -211,6 +233,9 @@ class SocketForwarder(
                         return@thread
                     }
                     remoteSocket = socket
+                    if (domain != null) {
+                        logOnce("SUCCESS")
+                    }
                     
                     // 5. 连接建立，把之前缓存的客户端写数据全部推送给远端
                     synchronized(pendingClientData) {
@@ -235,18 +260,7 @@ class SocketForwarder(
                 } catch (e: Exception) {
                     Log.d(TAG, "Remote connection read ended for $key: ${e.message}")
                 } finally {
-                    val domain = ConnectionManager.getDomainForIp(dstIp)
-                    val finalLog = com.zhuogui.firewall.data.entity.ConnectionLog(
-                        packageName = packageName,
-                        appName = appName,
-                        destIp = dstIp,
-                        destPort = dstPort,
-                        destDomain = domain,
-                        protocol = "TCP",
-                        blocked = (connStatus == "BLOCKED"),
-                        status = connStatus
-                    )
-                    com.zhuogui.firewall.service.FirewallVpnService.serviceInstance?.logConnection(finalLog)
+                    logOnce(connStatus)
                     close()
                 }
             }
@@ -255,6 +269,23 @@ class SocketForwarder(
         fun handleClientPacket(info: PacketHandler.PacketInfo, rawPacket: ByteBuffer) {
             clientSeq = info.tcpSeq
             clientAck = info.tcpAck
+
+            if (info.domain != null) {
+                domain = info.domain
+                ConnectionManager.addDomainMapping(dstIp, info.domain)
+                val blocked = com.zhuogui.firewall.service.FirewallVpnService.serviceInstance
+                    ?.isConnectionBlocked(packageName, dstIp, info.domain) ?: false
+                if (blocked) {
+                    logOnce("BLOCKED")
+                    sendRst()
+                    close()
+                    return
+                }
+                // 一旦提取到 TLS SNI / HTTP Host 域名且包名已解析、允许放行，立即记录日志，无需等待连接关闭
+                if (packageName != "unknown") {
+                    logOnce("SUCCESS")
+                }
+            }
 
             if (info.isSYN) {
                 serverAck = info.tcpSeq + 1
@@ -385,7 +416,8 @@ class SocketForwarder(
                                 val payload = packet.data.copyOfRange(0, len)
                                 // DNS 响应拦截：将解析出的 IP 与域名绑定，便于详情记录展示域名
                                 if (dstPort == 53) {
-                                    val domain = ConnectionManager.getPendingDns(srcPort)
+                                    val domain = PacketHandler.parseDnsQuery(ByteBuffer.wrap(payload), 0)
+                                        ?: ConnectionManager.getPendingDns(srcPort)
                                     if (domain != null) {
                                         val resolvedIps = PacketHandler.parseDnsResponse(payload)
                                         for (ip in resolvedIps) {

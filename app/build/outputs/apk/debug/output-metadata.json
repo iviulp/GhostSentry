@@ -12,9 +12,10 @@
       "filters": [],
       "attributes": [],
       "versionCode": 1,
-      "versionName": "2026.06.29.154727",
-      "outputFile": "zhuogui-firewall-debug-2026.06.29.154727.apk"
+      "versionName": "2026.12.16.163713",
+      "outputFile": "zhuogui-firewall-debug-2026.12.16.163713.apk"
     }
   ],
-  "elementType": "File"
+  "elementType": "File",
+  "minSdkVersionForDexing": 26
 }

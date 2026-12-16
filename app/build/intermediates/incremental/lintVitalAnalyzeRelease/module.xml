@@ -4,9 +4,9 @@
     name=":app"
     type="APP"
     maven="ZhuoguiFirewall:app:"
-    agpVersion="8.2.0"
+    agpVersion="8.3.2"
     buildFolder="build"
-    bootClassPath="/Users/yuguosheng/Library/Android/sdk/platforms/android-34/android.jar:/Users/yuguosheng/Library/Android/sdk/build-tools/34.0.0/core-lambda-stubs.jar"
+    bootClassPath="/Volumes/fx900/Android/sdk/platforms/android-34/android.jar:/Volumes/fx900/Android/sdk/build-tools/34.0.0/core-lambda-stubs.jar"
     javaSourceLevel="17"
     compileTarget="android-34">
   <lintOptions

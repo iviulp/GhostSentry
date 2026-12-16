@@ -101,20 +101,23 @@ object PacketHandler {
             tcpHeaderLen = headerLen + dataOffset
         }
 
-        // DNS 解析
+        // 计算 payload
+        val totalLen = ((buffer.get(startPos + 2).toInt() and 0xFF) shl 8) or
+                (buffer.get(startPos + 3).toInt() and 0xFF)
+        val payloadOffset = startPos + tcpHeaderLen
+        val payloadLength = (startPos + totalLen) - payloadOffset
+
+        // 域名解析：UDP 53 DNS / TCP TLS SNI / TCP HTTP Host
         var domain: String? = null
         if (protocol == PROTO_UDP && dstPort == 53) {
             val dnsStart = transportStart + 8
             if (buffer.limit() >= dnsStart + 12) {
                 domain = parseDnsQuery(buffer, dnsStart)
             }
+        } else if (protocol == PROTO_TCP && payloadLength > 5 && buffer.limit() >= payloadOffset + payloadLength) {
+            domain = parseTlsSni(buffer, payloadOffset, payloadLength)
+                ?: parseHttpHost(buffer, payloadOffset, payloadLength)
         }
-
-        // 计算 payload
-        val totalLen = ((buffer.get(startPos + 2).toInt() and 0xFF) shl 8) or
-                (buffer.get(startPos + 3).toInt() and 0xFF)
-        val payloadOffset = tcpHeaderLen
-        val payloadLength = (startPos + totalLen) - tcpHeaderLen
 
         // 恢复 buffer 位置
         buffer.position(startPos)
@@ -314,9 +317,9 @@ object PacketHandler {
     }
 
     /**
-     * 解析 DNS 查询中的域名
+     * 解析 DNS 查询/响应中的域名
      */
-    private fun parseDnsQuery(buffer: ByteBuffer, offset: Int): String? {
+    fun parseDnsQuery(buffer: ByteBuffer, offset: Int): String? {
         try {
             var pos = offset + 12
             if (pos >= buffer.limit()) return null
@@ -406,6 +409,105 @@ object PacketHandler {
             pos += 1 + len
         }
         return pos
+    }
+
+    /**
+     * 从 TLS ClientHello 数据包中提取 SNI 域名
+     */
+    private fun parseTlsSni(buffer: ByteBuffer, offset: Int, length: Int): String? {
+        try {
+            val end = offset + length
+            if (length < 43) return null
+            // TLS Record: ContentType=0x16 (Handshake), Version=0x0301..0x0304
+            if ((buffer.get(offset).toInt() and 0xFF) != 0x16) return null
+            if ((buffer.get(offset + 1).toInt() and 0xFF) != 0x03) return null
+            // HandshakeType=0x01 (ClientHello)
+            if ((buffer.get(offset + 5).toInt() and 0xFF) != 0x01) return null
+
+            var pos = offset + 5 + 4 + 2 + 32 // 跳过 Handshake头(4) + Version(2) + Random(32)
+            if (pos >= end) return null
+
+            // Session ID
+            val sessionIdLen = buffer.get(pos).toInt() and 0xFF
+            pos += 1 + sessionIdLen
+            if (pos + 2 > end) return null
+
+            // Cipher Suites
+            val cipherSuitesLen = ((buffer.get(pos).toInt() and 0xFF) shl 8) or (buffer.get(pos + 1).toInt() and 0xFF)
+            pos += 2 + cipherSuitesLen
+            if (pos + 1 > end) return null
+
+            // Compression Methods
+            val compMethodsLen = buffer.get(pos).toInt() and 0xFF
+            pos += 1 + compMethodsLen
+            if (pos + 2 > end) return null
+
+            // Extensions
+            val extensionsLen = ((buffer.get(pos).toInt() and 0xFF) shl 8) or (buffer.get(pos + 1).toInt() and 0xFF)
+            pos += 2
+            val extEnd = minOf(pos + extensionsLen, end)
+
+            while (pos + 4 <= extEnd) {
+                val extType = ((buffer.get(pos).toInt() and 0xFF) shl 8) or (buffer.get(pos + 1).toInt() and 0xFF)
+                val extLen = ((buffer.get(pos + 2).toInt() and 0xFF) shl 8) or (buffer.get(pos + 3).toInt() and 0xFF)
+                pos += 4
+                if (pos + extLen > extEnd) break
+
+                if (extType == 0x0000 && extLen >= 5) { // server_name
+                    val listLen = ((buffer.get(pos).toInt() and 0xFF) shl 8) or (buffer.get(pos + 1).toInt() and 0xFF)
+                    var sniPos = pos + 2
+                    val sniEnd = minOf(sniPos + listLen, pos + extLen)
+                    while (sniPos + 3 <= sniEnd) {
+                        val nameType = buffer.get(sniPos).toInt() and 0xFF
+                        val nameLen = ((buffer.get(sniPos + 1).toInt() and 0xFF) shl 8) or (buffer.get(sniPos + 2).toInt() and 0xFF)
+                        sniPos += 3
+                        if (sniPos + nameLen > sniEnd) break
+                        if (nameType == 0 && nameLen > 0) {
+                            val nameBytes = ByteArray(nameLen)
+                            for (i in 0 until nameLen) {
+                                nameBytes[i] = buffer.get(sniPos + i)
+                            }
+                            return String(nameBytes, Charsets.US_ASCII).lowercase()
+                        }
+                        sniPos += nameLen
+                    }
+                }
+                pos += extLen
+            }
+        } catch (_: Exception) {
+        }
+        return null
+    }
+
+    /**
+     * 从明文 HTTP 请求中提取 Host 头域名
+     */
+    private fun parseHttpHost(buffer: ByteBuffer, offset: Int, length: Int): String? {
+        try {
+            val scanLen = minOf(length, 1024)
+            val bytes = ByteArray(scanLen)
+            for (i in 0 until scanLen) {
+                bytes[i] = buffer.get(offset + i)
+            }
+            val text = String(bytes, Charsets.US_ASCII)
+            if (!text.startsWith("GET ") && !text.startsWith("POST ") &&
+                !text.startsWith("HEAD ") && !text.startsWith("PUT ") &&
+                !text.startsWith("DELETE ") && !text.startsWith("OPTIONS ") &&
+                !text.startsWith("PATCH ") && !text.startsWith("CONNECT ")
+            ) {
+                return null
+            }
+            val lines = text.split("\r\n")
+            for (line in lines) {
+                if (line.startsWith("Host:", ignoreCase = true)) {
+                    val host = line.substring(5).trim()
+                    val colonIdx = host.indexOf(':')
+                    return (if (colonIdx > 0) host.substring(0, colonIdx) else host).lowercase()
+                }
+            }
+        } catch (_: Exception) {
+        }
+        return null
     }
 }
 

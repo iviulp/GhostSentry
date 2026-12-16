@@ -1,0 +1,4 @@
+com.zhuogui.firewall.test.app-androidTest-0 /Volumes/fx900/myownproj/zhuogui/app/build/generated/res/resValues/androidTest/debug
+com.zhuogui.firewall.test.app-mergeDebugAndroidTestResources-1 /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+com.zhuogui.firewall.test.app-mergeDebugAndroidTestResources-2 /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+com.zhuogui.firewall.test.app-merged_res-3 /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/merged_res/debugAndroidTest

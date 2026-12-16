@@ -156,8 +156,9 @@ class FirewallVpnService : VpnService() {
                 .setSession("捉鬼")
                 .addAddress(VPN_ADDRESS, 24)
                 .addRoute(VPN_ROUTE, 0)
+                .addDnsServer("223.5.5.5")
+                .addDnsServer("119.29.29.29")
                 .addDnsServer("8.8.8.8")
-                .addDnsServer("1.1.1.1")
                 .setMtu(VPN_MTU)
                 .setBlocking(true)
                 .addDisallowedApplication(packageName) // 排除自身
@@ -314,6 +315,23 @@ class FirewallVpnService : VpnService() {
             info.protocol != PacketHandler.PROTO_UDP
         ) return
 
+        // 1) 丢弃 UDP 443 (QUIC/HTTP3)，促使应用回退到 TCP 443 (HTTPS) 以便提取 TLS SNI 域名
+        if (info.protocol == PacketHandler.PROTO_UDP && info.dstPort == 443) {
+            return
+        }
+
+        // 2) 拒绝 TCP 853 (DoT 加密私人 DNS)，促使系统回退到标准 UDP 53 DNS 以便捕获域名解析
+        if (info.protocol == PacketHandler.PROTO_TCP && info.dstPort == 853) {
+            val rstPacket = PacketHandler.buildTcpPacket(
+                srcIp = info.dstIp, srcPort = info.dstPort,
+                dstIp = info.srcIp, dstPort = info.srcPort,
+                seq = 0, ack = info.tcpSeq + 1,
+                flags = 0x04.toByte() // RST
+            )
+            writeToTun(ByteBuffer.wrap(rstPacket))
+            return
+        }
+
         // 查找 UID
         val uid = ConnectionManager.getUidForConnection(
             context = this,
@@ -358,6 +376,10 @@ class FirewallVpnService : VpnService() {
             logConnection(log)
 
             if (info.protocol == PacketHandler.PROTO_TCP) {
+                // 如果已存在会话（例如 SYN 放行后在 ClientHello 阶段识别出黑名单域名），立即关闭会话
+                val sessionKey = "${info.srcIp}:${info.srcPort}->${info.dstIp}:${info.dstPort}"
+                forwarder.tcpSessions[sessionKey]?.close()
+
                 // 如果被阻止且是 TCP 连接，发送 RST 包通知客户端关闭连接
                 val rstPacket = PacketHandler.buildTcpPacket(
                     srcIp = info.dstIp, srcPort = info.dstPort,
@@ -429,6 +451,13 @@ class FirewallVpnService : VpnService() {
             idx = lower.indexOf('.', idx + 1)
         }
         return false
+    }
+
+    /**
+     * 公开给 SocketForwarder 调用的连接拦截检查
+     */
+    fun isConnectionBlocked(packageName: String, destIp: String, domain: String?): Boolean {
+        return checkBlocked(packageName, destIp, domain)
     }
 
     /**
@@ -547,17 +576,19 @@ class FirewallVpnService : VpnService() {
 
             Log.i(TAG, "Rules loaded: blockedApps=${blockedApps.size}, appBlockRules=${appBlockRules.size}")
 
-            // 4. 实时截断：如果之前已建立连接的应用现在被拉入黑名单，则立即强制断开其活动 Socket 管道
+            // 4. 实时截断：如果之前已建立连接的应用或域名现在被拉入黑名单，则立即强制断开其活动 Socket 管道
             if (::forwarder.isInitialized) {
                 forwarder.tcpSessions.values.forEach { session ->
-                    if (checkBlocked(session.packageName, session.dstIp, null)) {
-                        Log.i(TAG, "Closing active TCP session for newly blocked package: ${session.packageName}")
+                    val sessionDomain = session.domain ?: ConnectionManager.getDomainForIp(session.dstIp)
+                    if (checkBlocked(session.packageName, session.dstIp, sessionDomain)) {
+                        Log.i(TAG, "Closing active TCP session for newly blocked target: ${session.packageName} -> $sessionDomain (${session.dstIp})")
                         session.close()
                     }
                 }
                 forwarder.udpSessions.values.forEach { session ->
-                    if (checkBlocked(session.packageName, session.dstIp, null)) {
-                        Log.i(TAG, "Closing active UDP session for newly blocked package: ${session.packageName}")
+                    val sessionDomain = ConnectionManager.getDomainForIp(session.dstIp)
+                    if (checkBlocked(session.packageName, session.dstIp, sessionDomain)) {
+                        Log.i(TAG, "Closing active UDP session for newly blocked target: ${session.packageName} -> $sessionDomain (${session.dstIp})")
                         session.close()
                     }
                 }

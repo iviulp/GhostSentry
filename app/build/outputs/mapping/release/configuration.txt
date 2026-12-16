@@ -1,4 +1,4 @@
-# The proguard configuration file for the following section is /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.2.0
+# The proguard configuration file for the following section is /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.3.2
 # This is a configuration file for ProGuard.
 # http://proguard.sourceforge.net/index.html#manual/usage.html
 #
@@ -8,18 +8,7 @@
 
 # Optimizations: If you don't want to optimize, use the proguard-android.txt configuration file
 # instead of this one, which turns off the optimization flags.
-# Adding optimization introduces certain risks, since for example not all optimizations performed by
-# ProGuard works on all versions of Dalvik.  The following flags turn off various optimizations
-# known to have issues, but the list may not be complete or up to date. (The "arithmetic"
-# optimization can be used if you are only targeting Android 2.0 or later.)  Make sure you test
-# thoroughly if you go this route.
--optimizations !code/simplification/arithmetic,!code/simplification/cast,!field/*,!class/merging/*
--optimizationpasses 5
 -allowaccessmodification
-
--dontusemixedcaseclassnames
--dontskipnonpubliclibraryclasses
--verbose
 
 # Preserve some attributes that may be required for reflection.
 -keepattributes AnnotationDefault,
@@ -37,7 +26,7 @@
 -dontnote com.google.vending.licensing.ILicensingService
 -dontnote com.google.android.vending.licensing.ILicensingService
 
-# For native methods, see http://proguard.sourceforge.net/manual/examples.html#native
+# For native methods, see https://www.guardsquare.com/manual/configuration/examples#native
 -keepclasseswithmembernames,includedescriptorclasses class * {
     native <methods>;
 }
@@ -53,7 +42,7 @@
     public void *(android.view.View);
 }
 
-# For enumeration classes, see http://proguard.sourceforge.net/manual/examples.html#enumerations
+# For enumeration classes, see https://www.guardsquare.com/manual/configuration/examples#enumerations
 -keepclassmembers enum * {
     public static **[] values();
     public static ** valueOf(java.lang.String);
@@ -76,22 +65,13 @@
 -dontwarn android.support.**
 -dontwarn androidx.**
 
-# This class is deprecated, but remains for backward compatibility.
--dontwarn android.util.FloatMath
-
 # Understand the @Keep support annotation.
 -keep class android.support.annotation.Keep
--keep class androidx.annotation.Keep
 
 -keep @android.support.annotation.Keep class * {*;}
--keep @androidx.annotation.Keep class * {*;}
 
 -keepclasseswithmembers class * {
     @android.support.annotation.Keep <methods>;
-}
-
--keepclasseswithmembers class * {
-    @androidx.annotation.Keep <methods>;
 }
 
 -keepclasseswithmembers class * {
@@ -99,15 +79,7 @@
 }
 
 -keepclasseswithmembers class * {
-    @androidx.annotation.Keep <fields>;
-}
-
--keepclasseswithmembers class * {
     @android.support.annotation.Keep <init>(...);
-}
-
--keepclasseswithmembers class * {
-    @androidx.annotation.Keep <init>(...);
 }
 
 # These classes are duplicated between android.jar and org.apache.http.legacy.jar.
@@ -117,14 +89,14 @@
 # These classes are duplicated between android.jar and core-lambda-stubs.jar.
 -dontnote java.lang.invoke.**
 
-# End of content from /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.2.0
+# End of content from /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.3.2
 # The proguard configuration file for the following section is /Volumes/fx900/myownproj/zhuogui/app/proguard-rules.pro
 # Add project specific ProGuard rules here.
 -keep class com.zhuogui.firewall.data.entity.** { *; }
 -keep class com.zhuogui.firewall.vpn.** { *; }
 
 # End of content from /Volumes/fx900/myownproj/zhuogui/app/proguard-rules.pro
-# The proguard configuration file for the following section is /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/aapt_proguard_file/release/aapt_rules.txt
+# The proguard configuration file for the following section is /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/aapt_proguard_file/release/processReleaseResources/aapt_rules.txt
 -keep class androidx.core.app.CoreComponentFactory { <init>(); }
 -keep class androidx.profileinstaller.ProfileInstallReceiver { <init>(); }
 -keep class androidx.room.MultiInstanceInvalidationService { <init>(); }
@@ -243,8 +215,8 @@
 -keep class com.google.android.material.timepicker.TimePickerView { <init>(android.content.Context, android.util.AttributeSet); }
 
 
-# End of content from /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/aapt_proguard_file/release/aapt_rules.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/eedc38a6be86e8d98a5613e5fc49d0ce/transformed/material-1.11.0/proguard.txt
+# End of content from /Volumes/fx900/myownproj/zhuogui/app/build/intermediates/aapt_proguard_file/release/processReleaseResources/aapt_rules.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/9afefc99c3453f20e463207d10ce0a5a/transformed/material-1.11.0/proguard.txt
 # Copyright (C) 2015 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -292,8 +264,8 @@
 }
 
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/eedc38a6be86e8d98a5613e5fc49d0ce/transformed/material-1.11.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/8167ef30e4d1a1761b1e612a8740b74a/transformed/preference-1.2.1/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/9afefc99c3453f20e463207d10ce0a5a/transformed/material-1.11.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/72c6ce6ddcf78a1e4a02c2b422b41126/transformed/preference-1.2.1/proguard.txt
 # Copyright (C) 2015 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -316,8 +288,8 @@
     public <init>(android.content.Context, android.util.AttributeSet);
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/8167ef30e4d1a1761b1e612a8740b74a/transformed/preference-1.2.1/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/5d4e79ec4ce6b875145e2ac2a1791d37/transformed/appcompat-1.6.1/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/72c6ce6ddcf78a1e4a02c2b422b41126/transformed/preference-1.2.1/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/4b89809eed921a0a7273225a9b18981a/transformed/appcompat-1.6.1/proguard.txt
 # Copyright (C) 2018 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -341,8 +313,8 @@
   <methods>;
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/5d4e79ec4ce6b875145e2ac2a1791d37/transformed/appcompat-1.6.1/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/d4bb44924c8f0ccdddd86ffaf4fcdb74/transformed/recyclerview-1.3.2/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/4b89809eed921a0a7273225a9b18981a/transformed/appcompat-1.6.1/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/227d67e3216c7b9a93909a57c49c59e7/transformed/recyclerview-1.3.2/proguard.txt
 # Copyright (C) 2015 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -368,8 +340,8 @@
     public void suppressLayout(boolean);
     public boolean isLayoutSuppressed();
 }
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/d4bb44924c8f0ccdddd86ffaf4fcdb74/transformed/recyclerview-1.3.2/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/ae15ab0afb3d42c97883c21bd8ed5da6/transformed/fragment-1.6.2/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/227d67e3216c7b9a93909a57c49c59e7/transformed/recyclerview-1.3.2/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/19556905cc8dfa25398cf3a9716c76d4/transformed/fragment-1.6.2/proguard.txt
 # Copyright (C) 2020 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -400,8 +372,8 @@
     public <init>();
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/ae15ab0afb3d42c97883c21bd8ed5da6/transformed/fragment-1.6.2/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/9d1a87192155d44d96599dcdf2b53768/transformed/coordinatorlayout-1.1.0/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/19556905cc8dfa25398cf3a9716c76d4/transformed/fragment-1.6.2/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/ff5d7d2534838188fa757d7478bf0507/transformed/coordinatorlayout-1.1.0/proguard.txt
 # Copyright (C) 2016 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -425,8 +397,8 @@
 # Make sure we keep annotations for CoordinatorLayout's DefaultBehavior and ViewPager's DecorView
 -keepattributes *Annotation*
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/9d1a87192155d44d96599dcdf2b53768/transformed/coordinatorlayout-1.1.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/bcc75f4ac5a278a36cbc296ea008278f/transformed/vectordrawable-animated-1.1.0/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/ff5d7d2534838188fa757d7478bf0507/transformed/coordinatorlayout-1.1.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/4938ae757cef8c0af127601bb84cd91e/transformed/vectordrawable-animated-1.1.0/proguard.txt
 # Copyright (C) 2016 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -447,8 +419,8 @@
    *** get*();
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/bcc75f4ac5a278a36cbc296ea008278f/transformed/vectordrawable-animated-1.1.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/90d815d7b0cc040b6b7f5040953d24b8/transformed/transition-1.4.1/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/4938ae757cef8c0af127601bb84cd91e/transformed/vectordrawable-animated-1.1.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/e776676a888fce129ada050156f71422/transformed/transition-1.4.1/proguard.txt
 # Copyright (C) 2017 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -468,8 +440,8 @@
   androidx.transition.ChangeBounds$ViewBounds mViewBounds;
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/90d815d7b0cc040b6b7f5040953d24b8/transformed/transition-1.4.1/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/7efce1f1ba45b3d4aef4f390b0ccc032/transformed/window-1.0.0/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/e776676a888fce129ada050156f71422/transformed/transition-1.4.1/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/e235537af2ff53c21ff1ef965a71d334/transformed/window-1.0.0/proguard.txt
 # Copyright (C) 2020 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -495,8 +467,8 @@
   public onDeviceStateChanged(androidx.window.sidecar.SidecarDeviceState);
   public onWindowLayoutChanged(android.os.IBinder, androidx.window.sidecar.SidecarWindowLayoutInfo);
 }
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/7efce1f1ba45b3d4aef4f390b0ccc032/transformed/window-1.0.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/0151249b72d6296e643df148676301af/transformed/core-1.12.0/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/e235537af2ff53c21ff1ef965a71d334/transformed/window-1.0.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/d9cfc49fcedca7e7a8d19f2dca97b000/transformed/core-1.12.0/proguard.txt
 # Never inline methods, but allow shrinking and obfuscation.
 -keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.view.ViewCompat$Api* {
   <methods>;
@@ -514,8 +486,8 @@
   <methods>;
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/0151249b72d6296e643df148676301af/transformed/core-1.12.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/747fcaaabb482f185e13b2d3c4f17ba3/transformed/savedstate-1.2.1/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/d9cfc49fcedca7e7a8d19f2dca97b000/transformed/core-1.12.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/2437e562e35ff1540805b1559094a512/transformed/savedstate-1.2.1/proguard.txt
 # Copyright (C) 2019 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -534,12 +506,12 @@
     <init>();
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/747fcaaabb482f185e13b2d3c4f17ba3/transformed/savedstate-1.2.1/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/14c473b5e0275c9fc5fe4ba7e78aeb7a/transformed/lifecycle-process-2.7.0/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/2437e562e35ff1540805b1559094a512/transformed/savedstate-1.2.1/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/d5c1572f0ae8509b485d24d44c2228bc/transformed/lifecycle-process-2.7.0/proguard.txt
 # this rule is need to work properly when app is compiled with api 28, see b/142778206
 -keepclassmembers class * extends androidx.lifecycle.EmptyActivityLifecycleCallbacks { *; }
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/14c473b5e0275c9fc5fe4ba7e78aeb7a/transformed/lifecycle-process-2.7.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/932eb872617543f268f35145c2eda2bb/transformed/lifecycle-runtime-2.7.0/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/d5c1572f0ae8509b485d24d44c2228bc/transformed/lifecycle-process-2.7.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/d8d481190b09be5a023d253f7cae1b60/transformed/lifecycle-runtime-2.7.0/proguard.txt
 -keepattributes AnnotationDefault,
                 RuntimeVisibleAnnotations,
                 RuntimeVisibleParameterAnnotations,
@@ -560,8 +532,8 @@
 # this rule is need to work properly when app is compiled with api 28, see b/142778206
 # Also this rule prevents registerIn from being inlined.
 -keepclassmembers class androidx.lifecycle.ReportFragment$LifecycleCallbacks { *; }
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/932eb872617543f268f35145c2eda2bb/transformed/lifecycle-runtime-2.7.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/f6fa9abea6853c4273e8e07f842f9958/transformed/lifecycle-viewmodel-2.7.0/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/d8d481190b09be5a023d253f7cae1b60/transformed/lifecycle-runtime-2.7.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/010235174068fff2762909ca4c1b2c30/transformed/lifecycle-viewmodel-2.7.0/proguard.txt
 -keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {
     <init>();
 }
@@ -570,8 +542,8 @@
     <init>(android.app.Application);
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/f6fa9abea6853c4273e8e07f842f9958/transformed/lifecycle-viewmodel-2.7.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/5ad55139da89259c175d6201d6849a2d/transformed/lifecycle-viewmodel-savedstate-2.7.0/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/010235174068fff2762909ca4c1b2c30/transformed/lifecycle-viewmodel-2.7.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/b1a994a00b5dfe2aa7d39c02a157ac46/transformed/lifecycle-viewmodel-savedstate-2.7.0/proguard.txt
 -keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {
     <init>(androidx.lifecycle.SavedStateHandle);
 }
@@ -580,14 +552,14 @@
     <init>(android.app.Application,androidx.lifecycle.SavedStateHandle);
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/5ad55139da89259c175d6201d6849a2d/transformed/lifecycle-viewmodel-savedstate-2.7.0/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/2d13f5d160adb0d5f197dd5d93bdf45d/transformed/room-runtime-2.6.1/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/b1a994a00b5dfe2aa7d39c02a157ac46/transformed/lifecycle-viewmodel-savedstate-2.7.0/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/cfb7045f62f23f2ebfc96af5a1bf2beb/transformed/room-runtime-2.6.1/proguard.txt
 -keep class * extends androidx.room.RoomDatabase
 -dontwarn androidx.room.paging.**
 -dontwarn androidx.lifecycle.LiveData
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/2d13f5d160adb0d5f197dd5d93bdf45d/transformed/room-runtime-2.6.1/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/2a924928145b2383cb8e48f8399badd7/transformed/rules/lib/META-INF/com.android.tools/r8/coroutines.pro
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/cfb7045f62f23f2ebfc96af5a1bf2beb/transformed/room-runtime-2.6.1/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/48fc615227301c1f08d2f48a1f987332/transformed/rules/lib/META-INF/com.android.tools/r8/coroutines.pro
 # When editing this file, update the following files as well:
 # - META-INF/proguard/coroutines.pro
 # - META-INF/com.android.tools/proguard/coroutines.pro
@@ -615,8 +587,8 @@
 
 # An annotation used for build tooling, won't be directly accessed.
 -dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/2a924928145b2383cb8e48f8399badd7/transformed/rules/lib/META-INF/com.android.tools/r8/coroutines.pro
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/a932d4b38a1d8999d79efb1ee1f5ba55/transformed/rules/lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/48fc615227301c1f08d2f48a1f987332/transformed/rules/lib/META-INF/com.android.tools/r8/coroutines.pro
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/6f291fddaae81035d4e169e54268e058/transformed/rules/lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
 # Allow R8 to optimize away the FastServiceLoader.
 # Together with ServiceLoader optimization in R8
 # this results in direct instantiation when loading Dispatchers.Main
@@ -640,15 +612,15 @@
     boolean getRECOVER_STACK_TRACES() return false;
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/a932d4b38a1d8999d79efb1ee1f5ba55/transformed/rules/lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/dd012663f0df02121eb371302a1f7552/transformed/versionedparcelable-1.1.1/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/6f291fddaae81035d4e169e54268e058/transformed/rules/lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/731d607be75dcda9e1b3fd1b4c7fa670/transformed/versionedparcelable-1.1.1/proguard.txt
 -keep class * implements androidx.versionedparcelable.VersionedParcelable
 -keep public class android.support.**Parcelizer { *; }
 -keep public class androidx.**Parcelizer { *; }
 -keep public class androidx.versionedparcelable.ParcelImpl
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/dd012663f0df02121eb371302a1f7552/transformed/versionedparcelable-1.1.1/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/3fcc9d4e1ce65030194a8c1e9defdc6c/transformed/startup-runtime-1.1.1/proguard.txt
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/731d607be75dcda9e1b3fd1b4c7fa670/transformed/versionedparcelable-1.1.1/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/ced2d04df579df8fc7b4f4c555aefe34/transformed/startup-runtime-1.1.1/proguard.txt
 # It's important that we preserve initializer names, given they are used in the AndroidManifest.xml.
 -keepnames class * extends androidx.startup.Initializer
 
@@ -662,8 +634,8 @@
 
 -assumenosideeffects class androidx.startup.StartupLogger { public static <methods>; }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/3fcc9d4e1ce65030194a8c1e9defdc6c/transformed/startup-runtime-1.1.1/proguard.txt
-# The proguard configuration file for the following section is /Users/yuguosheng/.gradle/caches/transforms-3/6a001a4f90f6f60f2db4903c96fad33c/transformed/rules/lib/META-INF/proguard/androidx-annotations.pro
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/ced2d04df579df8fc7b4f4c555aefe34/transformed/startup-runtime-1.1.1/proguard.txt
+# The proguard configuration file for the following section is /Volumes/fx900/Android/.gradle/caches/transforms-3/5b73ce96cbc1485f63776747d02adb48/transformed/rules/lib/META-INF/proguard/androidx-annotations.pro
 -keep,allowobfuscation @interface androidx.annotation.Keep
 -keep @androidx.annotation.Keep class * {*;}
 
@@ -683,7 +655,7 @@
   @androidx.annotation.DoNotInline <methods>;
 }
 
-# End of content from /Users/yuguosheng/.gradle/caches/transforms-3/6a001a4f90f6f60f2db4903c96fad33c/transformed/rules/lib/META-INF/proguard/androidx-annotations.pro
+# End of content from /Volumes/fx900/Android/.gradle/caches/transforms-3/5b73ce96cbc1485f63776747d02adb48/transformed/rules/lib/META-INF/proguard/androidx-annotations.pro
 # The proguard configuration file for the following section is <unknown>
 
 # End of content from <unknown>

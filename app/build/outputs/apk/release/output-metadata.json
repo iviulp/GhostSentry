@@ -12,9 +12,26 @@
       "filters": [],
       "attributes": [],
       "versionCode": 1,
-      "versionName": "2026.06.29.173219",
-      "outputFile": "zhuogui-firewall-release-2026.06.29.173219.apk"
+      "versionName": "2026.12.16.170231",
+      "outputFile": "zhuogui-firewall-release-2026.12.16.170231.apk"
     }
   ],
-  "elementType": "File"
+  "elementType": "File",
+  "baselineProfiles": [
+    {
+      "minApi": 28,
+      "maxApi": 30,
+      "baselineProfiles": [
+        "baselineProfiles/1/zhuogui-firewall-release-2026.12.16.170231.dm"
+      ]
+    },
+    {
+      "minApi": 31,
+      "maxApi": 2147483647,
+      "baselineProfiles": [
+        "baselineProfiles/0/zhuogui-firewall-release-2026.12.16.170231.dm"
+      ]
+    }
+  ],
+  "minSdkVersionForDexing": 26
 }
