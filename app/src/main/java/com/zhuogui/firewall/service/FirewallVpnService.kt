@@ -117,7 +117,13 @@ class FirewallVpnService : VpnService() {
     // 按 APP 分组的阻止规则缓存
     private val appBlockRules = ConcurrentHashMap<String, ConcurrentHashMap<String, Boolean>>()
 
-    // 被完全阻止的学生 APP 集合
+    // 全局放行（白名单）规则缓存
+    private val globalAllowRules = ConcurrentHashMap<String, Boolean>()
+
+    // 按 APP 分组的放行（白名单）规则缓存
+    private val appAllowRules = ConcurrentHashMap<String, ConcurrentHashMap<String, Boolean>>()
+
+    // 被完全阻止的 APP 集合
     private val blockedApps = ConcurrentHashMap.newKeySet<String>()
 
     override fun onCreate() {
@@ -155,6 +161,14 @@ class FirewallVpnService : VpnService() {
                 .setMtu(VPN_MTU)
                 .setBlocking(true)
                 .addDisallowedApplication(packageName) // 排除自身
+
+            // 接管 IPv6 流量（在用户态丢弃以促使应用回退到 IPv4，防止绕过防火墙）
+            try {
+                builder.addAddress("fd00:1:fd00:1:fd00:1:fd00:1", 128)
+                builder.addRoute("::", 0)
+            } catch (e: Exception) {
+                Log.w(TAG, "IPv6 route setup skipped: ${e.message}")
+            }
 
             val proxyConfig = loadProxyConfig()
 
@@ -217,8 +231,8 @@ class FirewallVpnService : VpnService() {
             )
             forwarder.proxyConfig = proxyConfig
 
-            // 加载规则
-            serviceScope.launch {
+            // 先同步加载规则，避免刚启动时数据包在规则就绪前被放行
+            runBlocking(Dispatchers.IO) {
                 loadRules()
             }
 
@@ -402,6 +416,22 @@ class FirewallVpnService : VpnService() {
     }
 
     /**
+     * 检查域名是否匹配规则集合（支持精确匹配和子域名匹配，如 rule="example.com" 可匹配 "api.example.com"）
+     */
+    private fun matchesDomainRule(domain: String?, rules: Map<String, Boolean>): Boolean {
+        if (domain.isNullOrEmpty() || rules.isEmpty()) return false
+        val lower = domain.lowercase()
+        if (rules[lower] == true) return true
+        var idx = lower.indexOf('.')
+        while (idx >= 0 && idx < lower.length - 1) {
+            val parent = lower.substring(idx + 1)
+            if (rules[parent] == true) return true
+            idx = lower.indexOf('.', idx + 1)
+        }
+        return false
+    }
+
+    /**
      * 检查是否应该阻止该连接
      */
     private fun checkBlocked(packageName: String, destIp: String, domain: String?): Boolean {
@@ -414,14 +444,27 @@ class FirewallVpnService : VpnService() {
         // 1. 检查 APP 是否被完全阻止
         if (packageName in blockedApps) return true
 
-        // 2. 检查全局阻止规则
-        if (globalBlockRules[destIp] == true) return true
-        if (domain != null && globalBlockRules[domain] == true) return true
+        // 2. 检查 APP 特定白名单（优先级高于黑名单）
+        val appAllows = appAllowRules[packageName]
+        if (appAllows != null) {
+            if (appAllows[destIp] == true || matchesDomainRule(domain, appAllows)) {
+                return false
+            }
+        }
 
-        // 3. 检查 APP 特定阻止规则
+        // 3. 检查全局白名单（优先级高于黑名单）
+        if (globalAllowRules[destIp] == true || matchesDomainRule(domain, globalAllowRules)) {
+            return false
+        }
+
+        // 4. 检查全局阻止规则
+        if (globalBlockRules[destIp] == true) return true
+        if (matchesDomainRule(domain, globalBlockRules)) return true
+
+        // 5. 检查 APP 特定阻止规则
         val appRules = appBlockRules[packageName] ?: return false
         if (appRules[destIp] == true) return true
-        if (domain != null && appRules[domain] == true) return true
+        if (matchesDomainRule(domain, appRules)) return true
 
         return false
     }
@@ -453,20 +496,33 @@ class FirewallVpnService : VpnService() {
                 // 空列表
             }
 
-            // 2. 加载防火墙规则到临时集合
+            // 2. 加载防火墙规则到临时集合（同时加载黑名单和白名单）
             val allRules = db.firewallRuleDao().getAllRules()
             val tempGlobalBlockRules = ConcurrentHashMap<String, Boolean>()
             val tempAppBlockRules = ConcurrentHashMap<String, ConcurrentHashMap<String, Boolean>>()
+            val tempGlobalAllowRules = ConcurrentHashMap<String, Boolean>()
+            val tempAppAllowRules = ConcurrentHashMap<String, ConcurrentHashMap<String, Boolean>>()
             try {
                 val rules = allRules.first()
                 rules.forEach { rule ->
-                    if (!rule.blocked) return@forEach
-                    if (rule.packageName == "*") {
-                        tempGlobalBlockRules[rule.target] = true
+                    val target = rule.target.trim().lowercase()
+                    if (target.isEmpty()) return@forEach
+                    if (rule.blocked) {
+                        if (rule.packageName == "*") {
+                            tempGlobalBlockRules[target] = true
+                        } else {
+                            tempAppBlockRules.getOrPut(rule.packageName) {
+                                ConcurrentHashMap()
+                            }[target] = true
+                        }
                     } else {
-                        tempAppBlockRules.getOrPut(rule.packageName) {
-                            ConcurrentHashMap()
-                        }[rule.target] = true
+                        if (rule.packageName == "*") {
+                            tempGlobalAllowRules[target] = true
+                        } else {
+                            tempAppAllowRules.getOrPut(rule.packageName) {
+                                ConcurrentHashMap()
+                            }[target] = true
+                        }
                     }
                 }
             } catch (_: NoSuchElementException) {
@@ -482,6 +538,12 @@ class FirewallVpnService : VpnService() {
 
             appBlockRules.clear()
             appBlockRules.putAll(tempAppBlockRules)
+
+            globalAllowRules.clear()
+            globalAllowRules.putAll(tempGlobalAllowRules)
+
+            appAllowRules.clear()
+            appAllowRules.putAll(tempAppAllowRules)
 
             Log.i(TAG, "Rules loaded: blockedApps=${blockedApps.size}, appBlockRules=${appBlockRules.size}")
 

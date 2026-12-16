@@ -12,8 +12,10 @@ object ConnectionManager {
 
     private const val TAG = "ConnectionManager"
 
-    // 缓存: "srcIP:srcPort" -> UID
-    private val uidCache = ConcurrentHashMap<String, Int>()
+    // 缓存: "protocol:srcIP:srcPort->dstIP:dstPort" -> (UID, timestamp)
+    private data class UidCacheEntry(val uid: Int, val timestamp: Long)
+    private val uidCache = ConcurrentHashMap<String, UidCacheEntry>()
+    private const val UID_CACHE_TTL_MS = 30_000L
 
     // IP -> 域名映射 (从 DNS 解析)
     private val ipToDomain = ConcurrentHashMap<String, String>()
@@ -40,8 +42,14 @@ object ConnectionManager {
         dstIp: String,
         dstPort: Int
     ): Int {
-        val key = "$srcIp:$srcPort"
-        uidCache[key]?.let { return it }
+        val key = "$protocol:$srcIp:$srcPort->$dstIp:$dstPort"
+        val now = System.currentTimeMillis()
+        uidCache[key]?.let { entry ->
+            if (now - entry.timestamp < UID_CACHE_TTL_MS) {
+                return entry.uid
+            }
+            uidCache.remove(key)
+        }
 
         var uid = -1
 
@@ -70,7 +78,7 @@ object ConnectionManager {
         }
 
         if (uid >= 0) {
-            uidCache[key] = uid
+            uidCache[key] = UidCacheEntry(uid, now)
         }
         return uid
     }
